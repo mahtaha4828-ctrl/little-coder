@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المبرمج الصغير</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#9fe0ee">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1030);--ink:light-dark(#2b1740,#fbeeff);--sky:light-dark(#9fe0ee,#24365f);--sand:light-dark(#ffd05c,#4a2f63);--card:light-dark(#fff,#2b1a44);--line:light-dark(#2b174033,#fbeeff40);--hot:#d92f4b;--ok:light-dark(#0b7a4b,#7be3ae);--bad:light-dark(#b3203a,#ff9dac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.7 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.15;font-weight:800}h2{font-size:clamp(28px,4vw,38px);line-height:1.2;font-weight:800}h3{font-size:22px;line-height:1.3;font-weight:800}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button,.go{font:700 17px/1.4 "Baloo Bhaijaan 2",Tahoma,sans-serif;min-height:46px;border-radius:14px;cursor:pointer;color:inherit}
+.go{display:inline-flex;align-items:center;justify-content:center;background:var(--hot);color:#fff;border:0;padding:9px 22px;text-decoration:none}
+:focus-visible{outline:4px solid var(--hot);outline-offset:3px}a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--sky);display:grid;align-items:center}
+.hero .t{padding:26px max(5vw,16px) 14px;display:grid;gap:10px;justify-items:start}
+.hero svg{display:block;width:100%;height:auto}
+.st{cursor:pointer}.st:focus{outline:none}.st:focus-visible circle{stroke:#d92f4b;stroke-width:12}
+#fox{transition:transform .7s ease-in-out}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,8fr);background:linear-gradient(var(--sky) 60%,var(--sand) 60%)}.hero .t{padding-block:0 180px}}
+</style>
+<header class="hero">
+<div class="t"><h1>المبرمج الصغير</h1>
+<p>ست محطات في الصحراء. في كل محطة: تتعلم فكرة، تجيب عن أسئلة، ثم تصنع لعبة في سكراتش.</p>
+<p><b id="stars">النجوم: 0 من 24</b></p>
+<a class="go" href="#stage" id="cta">ابدأ المحطة الأولى</a></div>
+<svg viewBox="0 0 800 650" role="group" aria-label="خريطة المحطات">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="light-dark(#fff0c2,#7a4a86)"/></linearGradient></defs>
+<rect width="800" height="400" fill="url(#s)"/>
+<circle cx="150" cy="120" r="56" fill="light-dark(#fff6d1,#f3e9ff)"/>
+<path d="M0 300L60 210 110 230 150 150 185 160 215 235 290 205 330 270 420 300V400H0Z" fill="light-dark(#c79fd6,#56407f)"/>
+<path d="M330 330L420 190 450 195 480 105 540 90 575 180 620 170 680 245 740 215 800 270V420H330Z" fill="light-dark(#8a5fae,#3e2a66)"/>
+<path d="M540 90L575 180 620 170 680 245 740 215 800 270V420H600L560 260Z" fill="light-dark(#6c4494,#2f1e52)"/>
+<path d="M0 320C150 270 300 350 450 325S700 230 800 270V650H0Z" fill="light-dark(#ffe08f,#6b4680)"/>
+<path d="M0 420C200 370 330 480 520 440S720 420 800 390V650H0Z" fill="var(--sand)"/>
+<path d="M0 610C140 560 300 640 480 610S700 640 800 590V650H0Z" fill="light-dark(#f7b93e,#3c2554)"/>
+<path d="M680 545C600 590 500 585 430 560S230 590 170 510 230 400 330 400 480 420 570 390 640 310 690 285" fill="none" stroke="light-dark(#fff,#d9c2ec)" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 24"/>
+<g fill="none" stroke="light-dark(#1f7a5c,#4fb08d)" stroke-width="9" stroke-linecap="round"><path d="M62 470C58 430 64 400 60 372" stroke="light-dark(#8a5a2b,#a67c52)"/><path d="M60 372Q30 350 14 376M60 372Q38 330 16 338M60 372Q62 330 84 322M60 372Q92 344 108 368"/></g>
+<g id="map"></g>
+<g id="fox" style="pointer-events:none"><ellipse cx="0" cy="4" rx="42" ry="8" fill="#2b174044"/>
+<path d="M22 -4C64 0 74 -34 50 -52 56 -30 40 -24 20 -22Z" fill="#f2a65a"/><path d="M50 -52C62 -44 64 -30 58 -22L44 -30Z" fill="#5a3426"/>
+<path d="M-24 2C-30 -40 -14 -50 0 -50S30 -40 24 2Z" fill="#f2a65a"/><path d="M-12 2C-14 -24 -8 -36 0 -36S14 -24 12 2Z" fill="#fff4e0"/>
+<path d="M-30 -78L-52 -142Q-20 -128 -8 -92Z" fill="#f2a65a"/><path d="M-30 -88L-43 -128Q-24 -116 -16 -94Z" fill="#ffc9b8"/>
+<path d="M30 -78L52 -142Q20 -128 8 -92Z" fill="#e08f42"/><path d="M30 -88L43 -128Q24 -116 16 -94Z" fill="#ffc9b8"/>
+<path d="M-36 -74C-34 -100 34 -100 36 -74 30 -54 12 -42 0 -40 -12 -42 -30 -54 -36 -74Z" fill="#f2a65a"/><path d="M-34 -68C-20 -74 -8 -64 0 -58 8 -64 20 -74 34 -68 26 -52 10 -42 0 -40 -10 -42 -26 -52 -34 -68Z" fill="#fff4e0"/>
+<circle cx="-15" cy="-74" r="5.5" fill="#2b1740"/><circle cx="15" cy="-74" r="5.5" fill="#2b1740"/><circle cx="-13" cy="-76" r="1.8" fill="#fff"/><circle cx="17" cy="-76" r="1.8" fill="#fff"/><ellipse cx="0" cy="-50" rx="6" ry="4.5" fill="#2b1740"/>
+<path d="M-24 -44Q0 -28 24 -44L20 -32Q0 -20 -20 -32Z" fill="#d92f4b"/></g>
+</svg>
+</header>
+
+<style>
+#stage{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0}
+.steps button{background:transparent;border:2px solid var(--ink);padding:6px}
+.steps button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.panel{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,36px);display:grid;gap:20px}
+.two{display:grid;gap:24px}@media(min-width:800px){.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.two>div{display:grid;gap:12px}
+.e{font-weight:700;background:light-dark(#efe6fa,#46306b);border-radius:6px;padding:1px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.bonus .e{background:light-dark(#fff,#46306b)}.vo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px 20px;margin:0}.vo div{display:flex;gap:10px;align-items:baseline}.vo dd{margin:0}
+.bl{direction:ltr;text-align:left;display:grid;justify-items:start;gap:3px;font-size:16px;font-weight:700;line-height:1.5}
+.b{padding:7px 14px;border-radius:7px;color:#fff}.c{display:grid;justify-items:start;gap:3px}
+.c>.k{border-inline-start:14px solid #b85c00;padding-inline-start:4px;display:grid;justify-items:start;gap:3px;border-radius:6px 0 0 6px;padding-block:2px}
+.ev{background:#ffca28;color:#2b1740;border-radius:18px 18px 7px 7px}.co{background:#b85c00}.va{background:#a8440a}.mo{background:#2468c4}.lo{background:#7743c9}.se{background:#1b7288}.pe{background:#0b7a4b}.my{background:#c02f55}
+.q{border:0;padding:0;margin:0;display:grid;gap:8px}.q legend{padding:0 0 8px;font-weight:700;font-size:18px}
+.op{background:transparent;border:2px solid var(--line);text-align:start;padding:9px 14px;font-weight:500}
+.op.r{border-color:var(--ok);background:light-dark(#dcf7e8,#17442f)}.op.w{border-color:var(--bad);background:light-dark(#ffe3e7,#56202d)}
+.op:disabled{cursor:default;opacity:1;color:inherit}.why{font-weight:700}
+.do{display:flex;gap:14px;align-items:center;width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;text-align:start;padding:10px 0;font-weight:500}
+.do i{flex:none;width:30px;height:30px;border:3px solid var(--ink);border-radius:9px;display:grid;place-items:center}
+.do[aria-pressed=true] i{background:var(--ok);border-color:var(--ok)}.do i svg{visibility:hidden}.do[aria-pressed=true] i svg{visibility:visible}
+details{border:2px solid var(--line);border-radius:14px;padding:4px 16px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details p{padding-bottom:10px}
+.bonus{background:var(--sky);border-radius:16px;padding:14px 18px}.bonus .do{border:0}
+</style>
+<main class="band" id="stage"><div class="in" id="view" aria-live="polite"></div><p class="in" id="sync" style="font-size:15px;margin-top:16px"></p></main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const S=[
+{n:'النقاط',t:'النقاط والأرواح',idea:'المتغيرات',say:['المتغير صندوق عليه اسم، وبداخله قيمة واحدة. مثلًا صندوق اسمه [score] وبداخله 0.','لبنة [set] تمحو ما في الصندوق وتضع قيمة جديدة. لبنة [change] تضيف إلى ما هو موجود، ومع عدد سالب تُنقص منه.'],
+v:[['set','اجعل'],['change by','غيّر بمقدار'],['forever','كرّر باستمرار'],['if … then','إذا … فإن'],['wait','انتظر'],['lives','الأرواح']],
+b:[['ev','when ⚑ clicked'],['va','set lives to 3'],['co','forever',[['co','if touching Enemy? then',[['va','change lives by -1'],['co','wait 1 seconds']]],['co','if lives = 0 then',[['co','stop all']]]]]],
+q:[['[score = 5]. ثم نفذنا [change score by 2] مرتين. كم صارت؟',['7','2','9'],2,'5 + 2 = 7، ثم 7 + 2 = 9.'],['[score = 5]. ثم نفذنا [set score to 2]. كم صارت؟',['2','7','3'],0,'لبنة [set] تمحو القيمة القديمة وتضع 2 مكانها.'],['لماذا نضع [set lives to 3] عند نقر العلم؟',['لتتحرك الشخصية أسرع','لأن القيمة تبقى من اللعبة السابقة','لأن سكراتش يمحو المتغيرات'],1,'المتغير يحتفظ بآخر قيمة، فنعيده إلى البداية بأنفسنا.'],['حذفنا [wait 1 seconds] من المثال. ماذا يحدث عند لمس العدو؟',['لا تنقص الأرواح','تنقص روح واحدة فقط','تضيع الأرواح كلها بسرعة'],2,'الحلقة تدور مرات كثيرة في الثانية، وفي كل مرة تنقص روح.']],
+m:['عداد النقرات','تفاحة تنقر عليها فيزيد [score] بمقدار 1 وتقفز إلى مكان جديد. استعمل [when this sprite clicked] و [go to random position].'],
+p:'أكمل لعبتك أنت',w:'خذ اللعبة التي صنعتها من قبل، واجعل فيها نقاطًا وأرواحًا.',
+s:['افتح لعبتك واشرح كل لبنة بصوت عالٍ. ضع تعليقًا على التي لا تفهمها','أنشئ متغير [score] واجعله 0 عند البداية','زد [score] عندما ينجح اللاعب','أنشئ متغير [lives] واجعله 3، وأنقصه عند الخطأ','أوقف اللعبة بلبنة [stop all] عندما تصل [lives] إلى 0'],
+h:'إذا نقصت الأرواح مرة واحدة وبقيت الشخصية عالقة، أعدها إلى مكان البداية بعد كل لمسة بلبنة [go to x: y:].',x:'احفظ أفضل نتيجة في متغير [best] لا يعود إلى 0 عند البداية.'},
+{n:'الأسئلة',t:'لعبة الأسئلة والحساب',idea:'[if / else]',say:['البرنامج يختار طريقه بسؤال جوابه نعم أو لا. إذا كان الجواب نعم ينفذ الجزء الأول، وإلا ينفذ جزء [else]. لا ينفذ الاثنين أبدًا.','لبنة [ask and wait] توقف البرنامج حتى يكتب اللاعب، ثم تجد ما كتبه في لبنة [answer].'],
+v:[['else','وإلا'],['ask and wait','اسأل وانتظر'],['answer','الإجابة'],['pick random','اختر عددًا عشوائيًا'],['say','قل'],['join','اربط']],
+b:[['va','set a to (pick random 1 to 10)'],['va','set b to (pick random 1 to 10)'],['se','ask (join a (join + b)) and wait'],['co','if answer = (a + b) then',[['va','change score by 1'],['lo','say Good!']],'else',[['lo','say Try again']]]],
+q:[['[score = 3]. الكود: [if score > 3 then say Win else say Try]. ماذا يقول؟',['[Win]','[Try]','الاثنين معًا'],1,'3 ليست أكبر من 3، إذن ننفذ [else].'],['أين تجد ما كتبه اللاعب؟',['في لبنة [answer]','في لبنة [say]','في متغير [score]'],0,'كل سؤال جديد يضع جوابه في [answer] ويمحو الجواب القديم.'],['أي عدد لا يمكن أن تعطيه [pick random 1 to 10]؟',['1','10','12'],2,'تعطي أي عدد من 1 إلى 10، والطرفان داخلان.'],['وضعنا [set score to 0] داخل [repeat 5]. ما المشكلة؟',['النقاط ترجع إلى 0 قبل كل سؤال','اللعبة لا تبدأ','الأسئلة تصبح 10'],0,'ما نريده مرة واحدة نضعه قبل الحلقة، لا داخلها.']],
+m:['حارس كلمة السر','شخصية تسأل عن كلمة السر. إذا كانت [answer] صحيحة تقول [Welcome]، وإلا تقول [Go away].'],
+p:'مسابقة الحساب',w:'شخصية تطرح 5 أسئلة جمع، تصحح الجواب، وتعطي النتيجة في النهاية.',
+s:['اختر شخصية تطرح الأسئلة وخلفية تعجبك','أنشئ المتغيرات [a] و [b] و [score]','اجعلها تسأل سؤال جمع واحدًا وتصحح الجواب','كرّر السؤال بلبنة [repeat 5] بأعداد مختلفة','في النهاية تقول النتيجة: ممتاز إذا كانت 4 أو أكثر، وإلا حاول مجددًا'],
+h:'لتكتب السؤال كاملًا استعمل لبنة [join] الخضراء: اربط [a] مع [+] ثم اربط الناتج مع [b].',x:'أضف مستوى صعبًا فيه ضرب، يبدأ بعد 3 أجوبة صحيحة.'},
+{n:'المتاهة',t:'متاهة بمستويات',idea:'الحلقات والرسائل',say:['لبنة [forever] تراقب لوحة المفاتيح طول الوقت. وعندما تحتاج شرطين معًا تستعمل [and]، وعندما يكفي واحد منهما تستعمل [or].','الرسالة طريقة تتكلم بها الكائنات: كائن يستعمل [broadcast]، وكل من عنده [when I receive] يبدأ عمله.'],
+v:[['and','و (الشرطان معًا)'],['or','أو (واحد يكفي)'],['key pressed?','المفتاح مضغوط؟'],['touching color?','تلمس اللون؟'],['broadcast','بث رسالة'],['when I receive','عندما أستقبل']],
+b:[['ev','when ⚑ clicked'],['co','forever',[['co','if key up arrow pressed? then',[['mo','change y by 4'],['co','if touching color ■ ? then',[['mo','change y by -4']]]]],['co','if touching Door? and key = 1 then',[['ev','broadcast level 2']]]]]],
+q:[['الباب يفتح بالشرط [touching Door? and key = 1]. لمست الباب بلا مفتاح. هل يفتح؟',['نعم','لا','مرة نعم ومرة لا'],1,'[and] تطلب الشرطين معًا.'],['تخسر بالشرط [touching Wall? or time = 0]. انتهى الوقت ولم تلمس الجدار. هل خسرت؟',['نعم','لا','فقط إذا لمست الجدار'],0,'[or] يكفيها شرط واحد.'],['من يستطيع أن يستقبل رسالة [broadcast]؟',['الكائن الذي بثها فقط','أقرب كائن','كل الكائنات والخلفية'],2,'الجميع يسمعها، ويتحرك من عنده [when I receive].'],['نفذنا [change y by 4] فلمست الجدار، ثم [change y by -4]. أين أنت الآن؟',['في مكانك الأول','داخل الجدار','فوق الجدار'],0,'ذهبت 4 ورجعت 4، لذلك يبدو الجدار صلبًا.']],
+m:['الضوء السحري','زر عند النقر عليه يعمل [broadcast night]، فتصبح الخلفية ليلًا وتنام الشخصية. اجعل كل واحد منهما يستعمل [when I receive night].'],
+p:'متاهة المفتاح',w:'شخصية تبحث عن المفتاح داخل المتاهة ثم تخرج من الباب إلى مستوى أصعب.',
+s:['ارسم متاهة بلون واحد للجدران، وطريق أوسع من شخصيتك','حرّك الشخصية بالأسهم الأربعة','امنعها من عبور الجدران في الجهات الأربع','أضف مفتاحًا وبابًا لا يفتح بدونه','استعمل [broadcast level 2] لتغيير الخلفية وإعادة الشخصية إلى البداية'],
+h:'إذا علقت الشخصية في الجدار فهي كبيرة: صغّرها بلبنة [set size to 40 %]، واجعل زيها دائري الشكل تقريبًا.',x:'أضف حارسًا يمشي ذهابًا وإيابًا، ومؤقتًا من 60 ثانية.'},
+{n:'الرسم',t:'رسام الأشكال',idea:'لبناتك الخاصة والزوايا',say:['عندما تكرر نفس اللبنات في عدة أماكن، اصنع منها لبنة واحدة باسمك من [My Blocks]. تكتبها مرة وتستعملها ألف مرة. المبرمجون يسمونها دالة.','لترسم شكلًا مغلقًا تدور الشخصية 360 درجة في المجموع. زاوية كل دورة = 360 ÷ عدد الأضلاع.'],
+v:[['define','عرّف'],['repeat','كرّر'],['move steps','تحرك خطوات'],['turn degrees','استدر درجات'],['pen down','أنزل القلم'],['erase all','امسح الكل']],
+b:[['my','define square (length)'],['pe','pen down'],['co','repeat 4',[['mo','move (length) steps'],['mo','turn ↻ 90 degrees']]],['pe','pen up']],
+q:[['نريد رسم مثلث أضلاعه متساوية. كم درجة ندور في كل مرة؟',['60','90','120'],2,'360 ÷ 3 = 120.'],['الكود: [repeat 6] وبداخله [move 50 steps] ثم [turn ↻ 60 degrees]. ما الشكل؟',['شكل بستة أضلاع','مربع','نجمة'],0,'6 × 60 = 360، إذن شكل مغلق بستة أضلاع.'],['لماذا نصنع لبنة خاصة؟',['لتصبح الألوان أجمل','لنكتبها مرة ونستعملها كثيرًا','لأن سكراتش يجبرنا'],1,'وإذا وجدت خطأ تصلحه في مكان واحد فقط.'],['استعملنا [square 50]. كم خطوة تمشي الشخصية؟',['50','100','200'],2,'4 أضلاع × 50 = 200.']],
+m:['قلم الفأرة','القلم يتبع الفأرة بلبنة [go to mouse-pointer]، ويرسم فقط عندما يكون الشرط [mouse down?] صحيحًا.'],
+p:'معرض الأشكال',w:'برنامج يرسم مربعًا ومثلثًا ونجمة وزهرة، كل واحد بلبنة من صنعك.',
+s:['أضف [Pen] من زر الإضافات أسفل قائمة اللبنات','اصنع لبنة [square] مع مدخل اسمه [length]','اصنع لبنة [shape] لها مدخلان: [sides] و [length]','ارسم بها ثلاثة أشكال مختلفة بألوان مختلفة','ارسم زهرة: كرّر [square] 12 مرة واستدر 30 درجة بينها'],
+h:'في لبنة [shape] اكتب الزاوية بلبنة القسمة الخضراء: [360 / sides]. ولا تنس [erase all] في البداية.',x:'ارسم نجمة بخمسة رؤوس: [repeat 5] مع [turn ↻ 144 degrees]. لماذا 144 وليس 72؟'},
+{n:'الأعداء',t:'مطر الأعداء',idea:'النسخ والقوائم',say:['بدل أن ترسم 50 عدوًا، اصنع واحدًا ودع البرنامج ينسخه. كل نسخة تبدأ من [when I start as a clone] وتعيش وحدها، ثم نحذفها.','القائمة [list] متغير طويل: أسماء أو أعداد كثيرة مرتبة، ولكل عنصر رقم.'],
+v:[['clone','نسخة'],['myself','نفسي'],['repeat until','كرّر حتى'],['delete this clone','احذف هذه النسخة'],['add to list','أضف إلى القائمة'],['length of','طول']],
+b:[['ev','when ⚑ clicked'],['co','forever',[['co','create clone of myself'],['co','wait 1 seconds']]],['co','when I start as a clone'],['mo','go to x: (pick random -200 to 200) y: 170'],['co','repeat until y position < -170',[['mo','change y by -5']]],['co','delete this clone']],
+q:[['ماذا يحدث إذا لم نستعمل [delete this clone] أبدًا؟',['لا شيء مهم','تتراكم حتى يتوقف سكراتش عن إنشاء نسخ جديدة','تختفي وحدها'],1,'لسكراتش حد أقصى هو 300 نسخة، لذلك نحذف ما انتهى دوره.'],['ننشئ نسخة كل ثانيتين. كم نسخة تقريبًا في 10 ثوانٍ؟',['5','20','2'],0,'10 ÷ 2 = 5.'],['القائمة: 1 تمر، 2 حليب، 3 خبز. ماذا تعطي [item 2 of list]؟',['تمر','خبز','حليب'],2,'كل عنصر له رقم، والعد في سكراتش يبدأ من 1.'],['أضفنا «ماء» إلى القائمة نفسها. كم صار [length of list]؟',['3','4','2'],1,'كانت 3 عناصر وزدنا واحدًا.']],
+m:['سماء تمطر نجومًا','نجوم تنزل كنسخ من أماكن عشوائية وتختفي في الأسفل. اجعل كل نسخة بحجم مختلف بلبنة [set size to (pick random 20 to 80) %].'],
+p:'سفينة ضد المطر',w:'سفينة تتحرك يمينًا ويسارًا وتطلق النار على أعداء ينزلون من الأعلى.',
+s:['حرّك السفينة يمينًا ويسارًا','اجعل الأعداء ينزلون كنسخ من أماكن عشوائية','أطلق رصاصة (نسخة) عند ضغط [space]','عندما تلمس الرصاصة عدوًا: زد [score] واحذف العدو','أضف الأرواح ونهاية اللعبة، ثم احفظ النتيجة في قائمة [results]'],
+h:'أخفِ العدو الأصلي بلبنة [hide] عند البداية، وضع [show] تحت [when I start as a clone]، وإلا بقي عدو واقف في مكانه.',x:'اجعل الأعداء أسرع كلما زادت النقاط، بمتغير اسمه [speed].'},
+{n:'لعبتي',t:'لعبتي أنا',idea:'التخطيط وإصلاح الأخطاء',say:['المبرمج يخطط قبل أن يبني. على ورقة اكتب أربعة أشياء: كيف أفوز؟ كيف أخسر؟ ما هي الكائنات؟ ما هي المتغيرات؟','ابنِ أولًا أصغر نسخة تعمل، ثم أضف شيئًا واحدًا وجرّبه. إذا ظهر خطأ فهو غالبًا في آخر شيء أضفته.'],
+v:[['setup','تجهيز اللعبة'],['move player','تحريك اللاعب'],['check hits','فحص اللمس'],['game over','نهاية اللعبة'],['bug','خطأ في الكود'],['test','جرّب']],
+b:[['ev','when ⚑ clicked'],['my','setup'],['co','repeat until lives = 0',[['my','move player'],['my','check hits']]],['my','game over']],
+q:[['عندك فكرة لعبة كبيرة. بماذا تبدأ؟',['بأصغر نسخة تعمل','بكل المستويات معًا','بالموسيقى'],0,'لعبة صغيرة تعمل خير من لعبة كبيرة لا تعمل.'],['أضفت شيئًا فتوقفت اللعبة. ماذا تفعل أولًا؟',['أحذف المشروع','أغيّر كل شيء','أفحص آخر شيء أضفته'],2,'غيّر شيئًا واحدًا في كل مرة، ثم جرّب.'],['كيف تعرف أن لعبتك مفهومة؟',['ألعبها أنا مرات كثيرة','يلعبها شخص آخر دون أن أشرح له','أسأل نفسي'],1,'راقبه واسكت: المكان الذي يتوقف فيه هو ما تصلحه.'],['[n = 1]. الكود: [repeat 3] وبداخله [change n by n]. كم صارت؟',['4','8','3'],1,'1 ثم 2 ثم 4 ثم 8. في كل مرة تتضاعف.']],
+m:['صياد الأخطاء','اطلب من شخص أن يغيّر لبنة واحدة في لعبة قديمة لك دون أن تراه. جد الخطأ وأصلحه.'],
+p:'لعبة من فكرتك',w:'فكرتك أنت، من الورقة إلى لعبة كاملة تعرضها على العائلة.',
+s:['اكتب الخطة على ورقة وارسم الشاشة','ابنِ أصغر نسخة تعمل: لاعب وهدف واحد','أضف [score] و [lives] والنهاية','اطلب من شخص أن يلعبها دون شرح، وسجّل ثلاث ملاحظات','أصلح الملاحظات، ثم قدّم اللعبة للعائلة واشرح كيف تعمل'],
+h:'لا تجد فكرة؟ خذ لعبة من محطة سابقة وغيّر فيها شيئين: المكان وطريقة الفوز.',x:'أضف شاشة بداية فيها زر [Play] وزر [How to play].'}];
+const e=t=>t.replace(/\[([^\]]+)\]/g,(_,c)=>`<bdi class="e" dir="ltr">${c.replace(/</g,'&lt;')}</bdi>`);
+const P=[[680,545],[430,560],[170,510],[330,400],[570,390],[690,285]];
+const tick='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9l4 5 8-10" fill="none" stroke="light-dark(#fff,#1d1030)" stroke-width="3" stroke-linecap="round"/></svg>';
+let st={t:0,a:{},d:{},all:false},cur=0,tab=0;
+const valid=x=>x&&typeof x==='object'&&x.a&&x.d;
+try{const x=JSON.parse(localStorage.getItem('rihla'));if(valid(x))st=x}catch(e){}
+
+const right=i=>S[i].q.filter((q,j)=>st.a[i+'-'+j]===q[2]).length;
+const quiz=i=>right(i)>=3;
+const proj=i=>S[i].s.every((_,j)=>st.d[i+'-'+j]);
+const done=i=>quiz(i)&&proj(i);
+const open=i=>i===0||done(i-1);
+const stars=()=>S.reduce((n,_,i)=>n+quiz(i)+(quiz(i)&&proj(i))+(!!st.d[i+'-x'])+(!!st.d[i+'-m']),0);
+const next=()=>{const i=S.findIndex((_,i)=>!done(i));return i<0?5:i};
+const blocks=a=>a.map(x=>x.length<3?`<div class="b ${x[0]}">${x[1].replace(/</g,'&lt;')}</div>`:`<div class="c"><div class="b co">${x[1].replace(/</g,'&lt;')}</div><div class="k">${blocks(x[2])}</div>${x[3]?`<div class="b co">${x[3]}</div><div class="k">${blocks(x[4])}</div>`:''}</div>`).join('');
+const todo=(id,t)=>`<button class="do" id="d${id}" data-d="${id}" aria-pressed="${!!st.d[id]}"><i>${tick}</i><span>${e(t)}</span></button>`;
+
+const lesson=(s)=>`<div class="two"><div><h3>الفكرة: ${e(s.idea)}</h3>${s.say.map(p=>`<p>${e(p)}</p>`).join('')}</div><div><h3>مثال</h3><div class="bl">${blocks(s.b)}</div></div></div><div><h3 style="margin-bottom:10px">كلمات جديدة</h3><dl class="vo">${s.v.map(x=>`<div><dt class="e" dir="ltr">${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div><div><button class="go" id="n1" data-tab="1">جاهز للأسئلة</button></div>`;
+const quizV=(s,i)=>{const n=s.q.filter((_,j)=>st.a[i+'-'+j]!=null).length;
+return `<h3>أجب عن 3 من 4 على الأقل لتفتح المشروع</h3>`+s.q.map((q,j)=>{const a=st.a[i+'-'+j],an=a!=null;
+return `<fieldset class="q"><legend>${e(q[0])}</legend>${q[1].map((o,k)=>`<button class="op ${an&&k===q[2]?'r':an&&k===a?'w':''}" id="q${i}-${j}-${k}" data-q="${i}-${j}" data-k="${k}" ${an?'disabled':''}>${e(o)}</button>`).join('')}${an?`<p class="why" style="color:var(--${a===q[2]?'ok':'bad'})">${a===q[2]?'صحيح.':'ليس هذا.'} ${e(q[3])}</p>`:''}</fieldset>`}).join('')+
+(n===4?`<div><p><b>${right(i)} من 4 صحيحة.</b> ${quiz(i)?'ربحت نجمة الأسئلة، والمشروع مفتوح.':'اقرأ الدرس مرة أخرى ثم أعد المحاولة.'}</p><p style="margin-top:12px">${quiz(i)?'<button class="go" id="n2" data-tab="2">إلى المشروع</button>':`<button class="go" id="re" data-re="${i}">أعد الأسئلة</button>`}</p></div>`:'')};
+const projV=(s,i)=>!quiz(i)?`<h3>المشروع مغلق</h3><p>أجب عن الأسئلة أولًا، ثم ارجع إلى هنا.</p><div><button class="go" id="n1" data-tab="1">إلى الأسئلة</button></div>`:
+`<div class="bonus"><h3>مشروع تدريبي صغير: ${s.m[0]}</h3>${todo(i+'-m',s.m[1])}</div><div><h3>المشروع الكبير: ${s.p}</h3><p>${e(s.w)}</p><p><a href="https://scratch.mit.edu/projects/editor"><b>افتح محرر سكراتش</b></a></p></div><div>${s.s.map((x,j)=>todo(i+'-'+j,x)).join('')}</div>
+<details><summary>أعطني تلميحًا</summary><p>${e(s.h)}</p></details>
+<div class="bonus"><b>تحدٍّ إضافي بنجمة</b>${todo(i+'-x',s.x)}</div>
+${done(i)?`<div><h3>${i<5?'أكملت المحطة. الطريق مفتوح.':'أكملت الرحلة كلها!'}</h3><p style="margin-top:12px">${i<5?`<button class="go" id="nx" data-go="${i+1}">إلى محطة ${S[i+1].n}</button>`:'صنعت كل المشاريع بنفسك. اختر الآن فكرة جديدة وابدأ لعبتك التالية.'}</p></div>`:''}`;
+
+function draw(){
+ const f=document.activeElement&&document.activeElement.id,s=S[cur];
+ $('map').innerHTML=S.map((x,i)=>{const [a,b]=P[i],o=open(i),d=done(i);
+ return `<g class="st" role="button" tabindex="0" id="m${i}" data-go="${i}" aria-label="المحطة ${i+1}: ${x.t}${d?'، مكتملة':o?'':'، مغلقة'}"><circle cx="${a}" cy="${b}" r="44" fill="${d?'#0b7a4b':o?'#d92f4b':'#8d7f9e'}" stroke="${i===cur?'#2b1740':'#fff'}" stroke-width="7"/>${d?`<path d="M${a} ${b-26}l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="#ffd05c"/>`:`<text x="${a}" y="${b+15}" text-anchor="middle" font-size="42" font-weight="800" fill="#fff">${i+1}</text>`}<text x="${a}" y="${b+82}" text-anchor="middle" font-size="31" font-weight="800" fill="var(--ink)">${x.n}</text></g>`}).join('');
+ const k=next();$('fox').style.transform=`translate(${P[k][0]+(k===3?84:-86)}px,${P[k][1]+26}px)`;
+ const n=stars();$('stars').textContent=`النجوم: ${n} من 24`;
+ $('cta').textContent=st.t?`أكمل: ${S[k].t}`:'ابدأ المحطة الأولى';
+ $('view').innerHTML=`<h2>المحطة ${cur+1}: ${s.t}</h2>`+(open(cur)?`<div class="steps">${['تعلّم','أسئلة','المشروع'].map((x,i)=>`<button id="t${i}" data-tab="${i}" aria-pressed="${tab===i}">${x}</button>`).join('')}</div><div class="panel">${[lesson,quizV,projV][tab](s,cur)}</div>`:`<div class="panel" style="margin-top:20px"><h3>هذه المحطة مغلقة</h3><p>أكمل أسئلة ومشروع محطة «${S[cur-1].n}» لتفتح الطريق.</p><div><button class="go" id="bk" data-go="${k}">ارجع إلى محطتي</button></div></div>`);
+ if(f&&$(f)&&!$(f).disabled&&document.activeElement!==$(f))$(f).focus({preventScroll:true});
+}
+function save(){st.t=Date.now();try{localStorage.setItem('rihla',JSON.stringify(st))}catch(e){}draw()}
+const up=()=>$('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+document.addEventListener('click',e=>{
+ if(e.target.closest('#cta')){e.preventDefault();cur=next();tab=!open(cur)?0:quiz(cur)?2:0;draw();up();return}
+ const b=e.target.closest('[data-go],[data-tab],[data-q],[data-d],[data-re]');if(!b)return;const d=b.dataset;
+ if(d.go){cur=+d.go;tab=0;draw();up()}
+ else if(d.tab){tab=+d.tab;draw();up()}
+ else if(d.q){if(st.a[d.q]==null){st.a[d.q]=+d.k;save()}}
+ else if(d.d){if(st.d[d.d])delete st.d[d.d];else st.d[d.d]=1;save()}
+ else if(d.re){for(let j=0;j<4;j++)delete st.a[d.re+'-'+j];save();up()}
+});
+$('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-go]');if(g){e.preventDefault();cur=+g.dataset.go;tab=0;draw();up()}}});
+cur=next();draw();
+$('sync').textContent='التقدم محفوظ في هذا الجهاز.';
+}
+</script>
+</body>
+</html>
