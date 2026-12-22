@@ -20,6 +20,7 @@ button,.go{font:700 17px/1.4 "Baloo Bhaijaan 2",Tahoma,sans-serif;min-height:46p
 .go{display:inline-flex;align-items:center;justify-content:center;background:var(--hot);color:#fff;border:0;padding:9px 22px;text-decoration:none}
 :focus-visible{outline:4px solid var(--hot);outline-offset:3px}a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -35,7 +36,7 @@ button,.go{font:700 17px/1.4 "Baloo Bhaijaan 2",Tahoma,sans-serif;min-height:46p
 <div class="t"><h1>المبرمج الصغير</h1>
 <p>ست محطات في الصحراء. في كل محطة: تتعلم فكرة، تجيب عن أسئلة، ثم تصنع لعبة في سكراتش.</p>
 <p><b id="stars">النجوم: 0 من 24</b></p>
-<a class="go" href="#stage" id="cta">ابدأ المحطة الأولى</a></div>
+<div class="row"><a class="go" href="#stage" id="cta">ابدأ المحطة الأولى</a><a class="go alt" href="#save">عندي كود</a></div></div>
 <svg viewBox="0 0 800 650" role="group" aria-label="خريطة المحطات">
 <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="light-dark(#fff0c2,#7a4a86)"/></linearGradient></defs>
 <rect width="800" height="400" fill="url(#s)"/>
@@ -84,6 +85,34 @@ details{border:2px solid var(--line);border-radius:14px;padding:4px 16px}summary
 .bonus{background:var(--sky);border-radius:16px;padding:14px 18px}.bonus .do{border:0}
 </style>
 <main class="band" id="stage"><div class="in" id="view" aria-live="polite"></div><p class="in" id="sync" style="font-size:15px;margin-top:16px"></p></main>
+<style>
+#shelf{background:light-dark(#5b3586,#150b24);color:#fff}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:20px 12px;margin-top:22px}
+.bg div{display:grid;justify-items:center;text-align:center;gap:6px;font-weight:700}.bg svg{width:92px;height:auto}.bg .no{opacity:.45}
+#cert{margin-top:28px;background:#fff6d8;color:#2b1740;border:8px double #d92f4b;border-radius:18px;padding:28px 18px;text-align:center;display:grid;gap:10px;justify-items:center}
+#save{background:var(--sky)}#save .two>div{background:var(--card);border-radius:20px;padding:20px}
+input[type=text]{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;background:var(--bg);color:var(--ink);font:700 18px "Baloo Bhaijaan 2",Tahoma,sans-serif}
+#code{direction:ltr;font:800 clamp(21px,6vw,28px)/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;text-align:center;background:var(--sand);border-radius:12px;padding:12px 6px;overflow-wrap:anywhere}#incode{direction:ltr;text-align:center}
+.vault{border:3px dashed var(--ink);border-radius:18px;padding:18px;display:grid;gap:12px}.vault ol{margin:0;padding-inline-start:22px}
+.file{background:light-dark(#f3ecfb,#3a2458);border-radius:14px;padding:12px 14px;display:grid;gap:8px}.file b{overflow-wrap:anywhere}.file .row button{min-height:44px;padding:6px 16px}
+.bar{height:16px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .4s}
+#toast{position:fixed;inset-inline:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:auto;max-width:460px;background:#2b1740;color:#fff;border:3px solid #ffd05c;border-radius:20px;padding:10px 16px;display:flex;gap:12px;align-items:center;font-weight:700;transform:translateY(200%);visibility:hidden;transition:transform .35s,visibility .35s;z-index:5}#toast.on{transform:none;visibility:visible}#toast svg{width:54px;flex:none}
+dialog{border:0;border-radius:26px;padding:30px 22px;width:min(92vw,440px);background:var(--card);color:var(--ink);text-align:center;overflow:hidden}dialog::backdrop{background:#2b1740cc}dialog>div{display:grid;gap:12px;justify-items:center}dialog svg{width:140px}
+.cf{position:absolute;top:-20px;width:11px;height:18px;border-radius:3px;animation:fall 2.6s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(720px) rotate(720deg)}}
+@media print{body>*:not(#shelf),#shelf h2,.bg,#shelf>div>p,#pr{display:none!important}#shelf{background:#fff}}
+</style>
+<section class="band" id="shelf"><div class="in"><h2>أوسمتي</h2><p>كل مشروع كبير تكمله يعطيك وسامًا.</p><div class="bg" id="badges"></div><div id="certbox"></div></div></section>
+<section class="band" id="save"><div class="in" style="display:grid;gap:20px">
+<h2>احفظ رحلتي</h2>
+<p style="max-width:62ch">تقدمك يُحفظ وحده في هذا الجهاز، حتى لو انقطعت الإنترنت أو انطفأ الجهاز. الكود يحتاجه من يبدّل الجهاز أو يخاف أن يضيع تقدمه.</p>
+<div class="two">
+<div><h3>كودي الآن</h3><div id="code"></div><p id="codemsg">اكتبه في دفترك في نهاية كل حصة. الكود يتغير كلما تقدمت، فاحتفظ بالأخير.</p><div><button class="go" id="copy">انسخ الكود</button></div></div>
+<div><h3>عندي كود</h3><label for="incode">اكتب الكود هنا لتكمل من حيث وصلت</label><input type="text" id="incode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"><p id="inmsg" role="status"></p><div><button class="go" id="load">افتح رحلتي</button></div></div>
+<div><h3>اسمي</h3><label for="who">يظهر في التشجيع والشهادة، ويبقى في جهازك فقط</label><input type="text" id="who" maxlength="24" autocomplete="off"></div>
+<div><h3>الصوت</h3><p>نغمة قصيرة عند كل نجاح.</p><div><button class="go alt" id="snd"></button></div></div>
+</div></div></section>
+<div id="toast" role="status"></div>
+<dialog id="win" aria-labelledby="wt"><div id="wb"></div></dialog>
 
 <script>
 {
@@ -138,6 +167,9 @@ p:'لعبة من فكرتك',w:'فكرتك أنت، من الورقة إلى ل�
 s:['اكتب الخطة على ورقة وارسم الشاشة','ابنِ أصغر نسخة تعمل: لاعب وهدف واحد','أضف [score] و [lives] والنهاية','اطلب من شخص أن يلعبها دون شرح، وسجّل ثلاث ملاحظات','أصلح الملاحظات، ثم قدّم اللعبة للعائلة واشرح كيف تعمل'],
 h:'لا تجد فكرة؟ خذ لعبة من محطة سابقة وغيّر فيها شيئين: المكان وطريقة الفوز.',x:'أضف شاشة بداية فيها زر [Play] وزر [How to play].'}];
 const e=t=>t.replace(/\[([^\]]+)\]/g,(_,c)=>`<bdi class="e" dir="ltr">${c.replace(/</g,'&lt;')}</bdi>`);
+const G=[['حارس النقاط','تضيف نقاطًا وأرواحًا إلى أي لعبة في العالم.','صارت لعبتك لعبة حقيقية فيها فوز وخسارة.'],['سيد الأسئلة','تجعل البرنامج يفكر ويختار الجواب.','علّمت الحاسوب كيف يصحح الأجوبة.'],['ملك المتاهة','تصنع مستويات وتجعل الشخصيات تتكلم بالرسائل.','بنيت عالمًا فيه جدران وأبواب ومستويات.'],['فنان الزوايا','تخترع لبناتك الخاصة كما يفعل المبرمجون.','كتبت أول دوالك. هذا ما يفعله المبرمجون كل يوم.'],['قائد السفينة','تصنع لعبة فيها عشرات الأعداء بكائن واحد.','صنعت لعبة أركيد كاملة بالنسخ.'],['مبرمج الصحراء','تحوّل أي فكرة في رأسك إلى لعبة.','من فكرة على ورقة إلى لعبة كاملة. أنت مبرمج.']];
+const NEED=[[['data_setvariableto','set'],['data_changevariableby','change']],[['control_if_else','if / else'],['sensing_askandwait','ask and wait']],[['control_forever','forever'],['event_broadcast','broadcast']],[['procedures_definition','define'],['pen_penDown','pen down']],[['control_create_clone_of','create clone'],['control_delete_this_clone','delete this clone']],[]];
+const CNT=i=>S[i].s.filter((_,j)=>st.d[i+'-'+j]).length;
 const P=[[680,545],[430,560],[170,510],[330,400],[570,390],[690,285]];
 const tick='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9l4 5 8-10" fill="none" stroke="light-dark(#fff,#1d1030)" stroke-width="3" stroke-linecap="round"/></svg>';
 let st={t:0,a:{},d:{},all:false},cur=0,tab=0;
@@ -150,6 +182,17 @@ const proj=i=>S[i].s.every((_,j)=>st.d[i+'-'+j]);
 const done=i=>quiz(i)&&proj(i);
 const open=i=>i===0||done(i-1);
 const stars=()=>S.reduce((n,_,i)=>n+quiz(i)+(quiz(i)&&proj(i))+(!!st.d[i+'-x'])+(!!st.d[i+'-m']),0);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hey=()=>st.n?' يا '+st.n:'';
+const medal=(i,on)=>`<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M30 60L18 116 38 104 50 118 62 104 82 116 70 60Z" fill="${on?'#d92f4b':'#8d7f9e'}"/><circle cx="50" cy="44" r="42" fill="${on?'#ffd05c':'#b9aec6'}"/><circle cx="50" cy="44" r="33" fill="${on?'#f2a65a':'#a297b3'}"/>${on?'<path d="M50 20l7.5 15.500 17 2.200-12.500 11.800 3.300 16.800L50 58l-15.300 8.300L38 49.500 25.500 37.700l17-2.200z" fill="#fff"/>':`<text x="50" y="57" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">${i+1}</text>`}</svg>`;
+// code: 6 stages x (quiz + 5 steps + mini + bonus) = 48 bits, then 12 check bits, 5 bits a letter
+const AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const chk=b=>{let h=91;for(const x of b)h=(h*31+x+7)%4096;return h.toString(2).padStart(12,'0')};
+const KEYS=[0,1,2,3,4,'m','x'];
+const code=()=>{const b=S.flatMap((_,i)=>[+quiz(i),...KEYS.map(k=>+!!st.d[i+'-'+k])]);const z=b.join('')+chk(b);return z.match(/.{5}/g).map(x=>AB[parseInt(x,2)]).join('').replace(/(.{4})(?=.)/g,'$1-')};
+const read=t=>{t=t.toUpperCase().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');if(t.length!==12||[...t].some(c=>!AB.includes(c)))return null;
+ const z=[...t].map(c=>AB.indexOf(c).toString(2).padStart(5,'0')).join(''),b=[...z.slice(0,48)].map(Number);if(chk(b)!==z.slice(48))return null;
+ const n={t:Date.now(),a:{},d:{},n:st.n,mute:st.mute};S.forEach((s,i)=>{if(b[i*8])s.q.forEach((q,j)=>n.a[i+'-'+j]=q[2]);KEYS.forEach((k,m)=>{if(b[i*8+1+m])n.d[i+'-'+k]=1})});return n};
 const next=()=>{const i=S.findIndex((_,i)=>!done(i));return i<0?5:i};
 const blocks=a=>a.map(x=>x.length<3?`<div class="b ${x[0]}">${x[1].replace(/</g,'&lt;')}</div>`:`<div class="c"><div class="b co">${x[1].replace(/</g,'&lt;')}</div><div class="k">${blocks(x[2])}</div>${x[3]?`<div class="b co">${x[3]}</div><div class="k">${blocks(x[4])}</div>`:''}</div>`).join('');
 const todo=(id,t)=>`<button class="do" id="d${id}" data-d="${id}" aria-pressed="${!!st.d[id]}"><i>${tick}</i><span>${e(t)}</span></button>`;
@@ -160,7 +203,9 @@ return `<h3>أجب عن 3 من 4 على الأقل لتفتح المشروع</h3
 return `<fieldset class="q"><legend>${e(q[0])}</legend>${q[1].map((o,k)=>`<button class="op ${an&&k===q[2]?'r':an&&k===a?'w':''}" id="q${i}-${j}-${k}" data-q="${i}-${j}" data-k="${k}" ${an?'disabled':''}>${e(o)}</button>`).join('')}${an?`<p class="why" style="color:var(--${a===q[2]?'ok':'bad'})">${a===q[2]?'صحيح.':'ليس هذا.'} ${e(q[3])}</p>`:''}</fieldset>`}).join('')+
 (n===4?`<div><p><b>${right(i)} من 4 صحيحة.</b> ${quiz(i)?'ربحت نجمة الأسئلة، والمشروع مفتوح.':'اقرأ الدرس مرة أخرى ثم أعد المحاولة.'}</p><p style="margin-top:12px">${quiz(i)?'<button class="go" id="n2" data-tab="2">إلى المشروع</button>':`<button class="go" id="re" data-re="${i}">أعد الأسئلة</button>`}</p></div>`:'')};
 const projV=(s,i)=>!quiz(i)?`<h3>المشروع مغلق</h3><p>أجب عن الأسئلة أولًا، ثم ارجع إلى هنا.</p><div><button class="go" id="n1" data-tab="1">إلى الأسئلة</button></div>`:
-`<div class="bonus"><h3>مشروع تدريبي صغير: ${s.m[0]}</h3>${todo(i+'-m',s.m[1])}</div><div><h3>المشروع الكبير: ${s.p}</h3><p>${e(s.w)}</p><p><a href="https://scratch.mit.edu/projects/editor"><b>افتح محرر سكراتش</b></a></p></div><div>${s.s.map((x,j)=>todo(i+'-'+j,x)).join('')}</div>
+`<div class="bonus"><h3>مشروع تدريبي صغير: ${s.m[0]}</h3>${todo(i+'-m',s.m[1])}</div><div><h3>المشروع الكبير: ${s.p}</h3><p>${e(s.w)}</p><p><b>بعده تستطيع أن:</b> ${G[i][1]}</p><p><a href="https://scratch.mit.edu/projects/editor"><b>افتح محرر سكراتش</b></a></p></div><div><p><b>${CNT(i)} من 5 خطوات.</b> ${['هيا نبدأ. الخطوة الأولى هي الأصعب.','بداية قوية!','أنت في الطريق الصحيح.','تجاوزت النصف!','خطوة واحدة وتربح الوسام!','الوسام لك.'][CNT(i)]}</p><div class="bar"><i style="width:${CNT(i)*20}%"></i></div></div><div>${s.s.map((x,j)=>todo(i+'-'+j,x)).join('')}</div>
+<div class="vault"><h3>خزانة مشروعي</h3><p>احفظ هنا ملف مشروعك، وافتحه في سكراتش متى أردت.</p><div id="files"></div><div class="row"><label class="go" for="up" tabindex="0" id="upl">أضف ملف المشروع</label><input type="file" id="up" hidden></div><p id="upmsg" role="status"></p>
+<details><summary>كيف أحفظ وأفتح؟</summary><p><b>للحفظ:</b></p><ol><li>في سكراتش اضغط ${e('[File]')} ثم ${e('[Save to your computer]')}</li><li>ارجع إلى هنا واضغط «أضف ملف المشروع»</li><li>اختر الملف الذي ينتهي بـ ${e('[.sb3]')}</li></ol><p style="padding-top:10px"><b>للفتح:</b></p><ol><li>اضغط «نزّل» بجانب الملف</li><li>في سكراتش اضغط ${e('[File]')} ثم ${e('[Load from your computer]')}</li><li>اختر الملف وأكمل</li></ol><p style="padding-top:10px">احفظ في سكراتش كل 10 دقائق، فإذا انطفأ الجهاز لا يضيع إلا القليل.</p></details></div>
 <details><summary>أعطني تلميحًا</summary><p>${e(s.h)}</p></details>
 <div class="bonus"><b>تحدٍّ إضافي بنجمة</b>${todo(i+'-x',s.x)}</div>
 ${done(i)?`<div><h3>${i<5?'أكملت المحطة. الطريق مفتوح.':'أكملت الرحلة كلها!'}</h3><p style="margin-top:12px">${i<5?`<button class="go" id="nx" data-go="${i+1}">إلى محطة ${S[i+1].n}</button>`:'صنعت كل المشاريع بنفسك. اختر الآن فكرة جديدة وابدأ لعبتك التالية.'}</p></div>`:''}`;
@@ -168,27 +213,79 @@ ${done(i)?`<div><h3>${i<5?'أكملت المحطة. الطريق مفتوح.':'�
 function draw(){
  const f=document.activeElement&&document.activeElement.id,s=S[cur];
  $('map').innerHTML=S.map((x,i)=>{const [a,b]=P[i],o=open(i),d=done(i);
- return `<g class="st" role="button" tabindex="0" id="m${i}" data-go="${i}" aria-label="المحطة ${i+1}: ${x.t}${d?'، مكتملة':o?'':'، مغلقة'}"><circle cx="${a}" cy="${b}" r="44" fill="${d?'#0b7a4b':o?'#d92f4b':'#8d7f9e'}" stroke="${i===cur?'#2b1740':'#fff'}" stroke-width="7"/>${d?`<path d="M${a} ${b-26}l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="#ffd05c"/>`:`<text x="${a}" y="${b+15}" text-anchor="middle" font-size="42" font-weight="800" fill="#fff">${i+1}</text>`}<text x="${a}" y="${b+82}" text-anchor="middle" font-size="31" font-weight="800" fill="var(--ink)">${x.n}</text></g>`}).join('');
+ return `<g class="st" role="button" tabindex="0" id="m${i}" data-go="${i}" aria-label="المحطة ${i+1}: ${x.t}${d?'، مكتملة':o?'':'، مغلقة'}"><circle cx="${a}" cy="${b}" r="44" fill="${d?'#0b7a4b':o?'#d92f4b':'#8d7f9e'}" stroke="${i===cur?'#2b1740':'#fff'}" stroke-width="7"/>${d?`<path d="M${a} ${b-26}l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="#ffd05c"/>`:`<text x="${a}" y="${b+15}" text-anchor="middle" font-size="42" font-weight="800" fill="#fff">${i+1}</text>`}<text x="${a}" y="${i===4?b-58:b+82}" text-anchor="middle" font-size="31" font-weight="800" fill="var(--ink)">${x.n}</text></g>`}).join('');
  const k=next();$('fox').style.transform=`translate(${P[k][0]+(k===3?84:-86)}px,${P[k][1]+26}px)`;
  const n=stars();$('stars').textContent=`النجوم: ${n} من 24`;
  $('cta').textContent=st.t?`أكمل: ${S[k].t}`:'ابدأ المحطة الأولى';
  $('view').innerHTML=`<h2>المحطة ${cur+1}: ${s.t}</h2>`+(open(cur)?`<div class="steps">${['تعلّم','أسئلة','المشروع'].map((x,i)=>`<button id="t${i}" data-tab="${i}" aria-pressed="${tab===i}">${x}</button>`).join('')}</div><div class="panel">${[lesson,quizV,projV][tab](s,cur)}</div>`:`<div class="panel" style="margin-top:20px"><h3>هذه المحطة مغلقة</h3><p>أكمل أسئلة ومشروع محطة «${S[cur-1].n}» لتفتح الطريق.</p><div><button class="go" id="bk" data-go="${k}">ارجع إلى محطتي</button></div></div>`);
+ $('badges').innerHTML=S.map((x,i)=>`<div class="${done(i)?'':'no'}">${medal(i,done(i))}<span>${G[i][0]}</span></div>`).join('');
+ $('certbox').innerHTML=S.every((_,i)=>done(i))?`<div id="cert"><h3>شهادة إتمام الرحلة</h3><p>يشهد فنك الصحراء أن</p><h2>${esc(st.n||'المبرمج الصغير')}</h2><p>أكمل المحطات الست وصنع ألعابه بنفسه، وربح ${n} نجمة.</p><button class="go" id="pr">اطبع الشهادة</button></div>`:'';
+ $('code').textContent=code();$('snd').textContent=st.mute?'شغّل الصوت':'أوقف الصوت';
+ if($('files'))files();
  if(f&&$(f)&&!$(f).disabled&&document.activeElement!==$(f))$(f).focus({preventScroll:true});
 }
 function save(){st.t=Date.now();try{localStorage.setItem('rihla',JSON.stringify(st))}catch(e){}draw()}
+// encouragement
+const fox=()=>`<svg viewBox="-60 -146 120 112" aria-hidden="true">${$('fox').innerHTML}</svg>`;
+let tt;const toast=m=>{$('toast').innerHTML=fox()+`<span>${esc(m)}</span>`;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)};
+let ac;const tune=a=>{if(st.mute)return;try{ac=ac||new AudioContext();ac.resume();a.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.32)})}catch(e){}};
+const CH=['ممتاز','رائع','أحسنت','عمل جميل','برافو'];
+const win=i=>{$('toast').classList.remove('on');$('wb').innerHTML=`${medal(i,true)}<h2 id="wt">أحسنت${esc(hey())}!</h2><p>ربحت وسام <b>${G[i][0]}</b></p><p>${G[i][2]}</p>${i<5?`<button class="go" data-go="${i+1}">إلى محطة ${S[i+1].n}</button>`:'<button class="go" id="seec">شاهد شهادتي</button>'}<button class="go alt" id="cl">ابق هنا</button>`+Array.from({length:36},(_,k)=>`<i class="cf" style="left:${Math.random()*100}%;background:${['#d92f4b','#ffd05c','#2468c4','#0b7a4b','#8a5fae'][k%5]};animation-delay:${(Math.random()*.9).toFixed(2)}s"></i>`).join('');if(!$('win').open)$('win').showModal();tune([523,659,784,1047])};
+const cheer=(id)=>{const [i,k]=id.split('-');if(k==='m')return toast(`${CH[+i%5]}${hey()}! أكملت المشروع الصغير وربحت نجمة.`);if(k==='x')return toast(`تحدٍّ صعب وأكملته${hey()}! نجمة إضافية لك.`);
+ const l=5-CNT(+i);toast(`${CH[(+k)%5]}${hey()}! ${l===1?'بقيت خطوة واحدة فقط.':l===2?'بقيت خطوتان.':'بقيت '+l+' خطوات.'}`)};
+// project files, kept in this browser
+const DB=new Promise((ok,no)=>{const q=indexedDB.open('rihla-files',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});DB.catch(()=>{});
+const tx=async(m,fn)=>{const d=await DB;return new Promise((ok,no)=>{const t=d.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+const inspect=async(file)=>{ // an .sb3 is a zip that holds project.json
+ const b=await file.arrayBuffer(),v=new DataView(b);let p=b.byteLength-22;while(p>=0&&v.getUint32(p,true)!==0x06054b50)p--;if(p<0)return null;
+ let n=v.getUint16(p+10,true),o=v.getUint32(p+16,true);
+ while(n--){const L=v.getUint16(o+28,true),nm=new TextDecoder().decode(new Uint8Array(b,o+46,L));
+  if(nm==='project.json'){const h=v.getUint32(o+42,true),z=v.getUint32(o+20,true),at=h+30+v.getUint16(h+26,true)+v.getUint16(h+28,true);let d=new Blob([new Uint8Array(b,at,z)]);
+   if(v.getUint16(o+10,true)===8)d=new Response(d.stream().pipeThrough(new DecompressionStream('deflate-raw')));
+   const j=JSON.parse(await d.text()),ops=j.targets.flatMap(t=>Object.values(t.blocks).filter(x=>x&&!Array.isArray(x)&&!x.shadow).map(x=>x.opcode));
+   return {sp:j.targets.filter(t=>!t.isStage).length,bl:ops.length,ops:[...new Set(ops)]}}
+  o+=46+L+v.getUint16(o+30,true)+v.getUint16(o+32,true)}
+ return null};
+async function files(){const i=cur;let a=[];try{a=(await tx('readonly',s=>s.getAll())).filter(x=>x.s===i).reverse()}catch(e){if($('upmsg'))$('upmsg').textContent='هذا المتصفح لا يسمح بحفظ الملفات. احتفظ بها في مجلد على الجهاز.';return}
+ if(cur!==i||!$('files'))return;
+ $('files').innerHTML=a.map(x=>`<div class="file"><b>${esc(x.name)}</b><span>${new Date(x.t).toLocaleString('ar-DZ',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. الشخصيات: ${x.i.sp}، اللبنات: ${x.i.bl}.</span>${NEED[i].length?`<span>${NEED[i].map(([o,l])=>x.i.ops.some(p=>p.startsWith(o))?`استعملت ${e('['+l+']')} ✓`:`لم أجد ${e('['+l+']')} بعد`).join('<br>')}</span>`:''}<div class="row"><button class="go" data-dl="${x.id}">نزّل</button><button class="alt" data-rm="${x.id}">احذف</button></div></div>`).join('<br>')||'<p>الخزانة فارغة الآن.</p>'}
+document.addEventListener('change',async ev=>{if(ev.target.id!=='up')return;const f=ev.target.files[0],i=cur;ev.target.value='';if(!f)return;
+ let inf=null;try{inf=await inspect(f)}catch(e){}
+ if(!inf){$('upmsg').textContent='هذا ليس ملف سكراتش. اختر الملف الذي ينتهي بـ sb3.';return}
+ try{await tx('readwrite',s=>s.add({s:i,name:f.name.replace(/(\.sb3)?(\.zip)?$/i,'')+'.sb3',t:Date.now(),i:inf,b:f.slice(0,f.size,'application/x.scratch.sb3')}));navigator.storage?.persist?.();
+  $('upmsg').textContent='حُفظ المشروع.';tune([659,784]);toast(`حفظت مشروعك${hey()}. فيه ${inf.bl} لبنة من صنعك!`);files()}catch(e){$('upmsg').textContent='لم يُحفظ الملف. ربما امتلأت ذاكرة الجهاز.'}});
 const up=()=>$('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-document.addEventListener('click',e=>{
+let sure='';
+document.addEventListener('click',async e=>{
+ const T=e.target.closest('button,a,label');
+ if(T){const id=T.id,D=T.dataset;
+  if(id==='cl')return $('win').close();
+  if(id==='seec'){$('win').close();$('certbox').scrollIntoView();return}
+  if(id==='pr')return print();
+  if(id==='snd'){st.mute=!st.mute;save();tune([659]);return}
+  if(id==='copy'){try{await navigator.clipboard.writeText(code());$('codemsg').textContent='نُسخ الكود. ألصقه في رسالة أو ملاحظة.'}catch(x){$('codemsg').textContent='لم يُنسخ. اكتبه في دفترك.'}return}
+  if(id==='load'){const v=$('incode').value,n=read(v);if(!n){$('inmsg').textContent='الكود غير صحيح. راجع الحروف واحدًا واحدًا.';return}
+   const old=st,had=stars();st=n;const got=stars();if(got<had&&sure!==v){st=old;sure=v;$('inmsg').textContent=`هذا الكود فيه ${got} نجمة، وعندك الآن ${had}. اضغط مرة ثانية إذا كنت متأكدًا.`;return}
+   sure='';cur=next();tab=quiz(cur)?2:0;save();$('incode').value='';$('inmsg').textContent='رجعت رحلتك.';toast(`مرحبًا بعودتك${hey()}! نكمل من محطة ${S[cur].n}.`);up();return}
+  if(D.dl){const x=await tx('readonly',s=>s.get(+D.dl)),u=URL.createObjectURL(x.b),a=document.createElement('a');a.href=u;a.download=x.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('upmsg').textContent='نزل الملف. افتحه من سكراتش: File ثم Load from your computer.';return}
+  if(D.rm){if(!D.ok){D.ok=1;T.textContent='متأكد؟ احذف نهائيًا';return}await tx('readwrite',s=>s.delete(+D.rm));files();return}
+ }
+
  if(e.target.closest('#cta')){e.preventDefault();cur=next();tab=!open(cur)?0:quiz(cur)?2:0;draw();up();return}
  const b=e.target.closest('[data-go],[data-tab],[data-q],[data-d],[data-re]');if(!b)return;const d=b.dataset;
- if(d.go){cur=+d.go;tab=0;draw();up()}
+ if(d.go){if($('win').open)$('win').close();cur=+d.go;tab=0;draw();up()}
  else if(d.tab){tab=+d.tab;draw();up()}
- else if(d.q){if(st.a[d.q]==null){st.a[d.q]=+d.k;save()}}
- else if(d.d){if(st.d[d.d])delete st.d[d.d];else st.d[d.d]=1;save()}
+ else if(d.q){if(st.a[d.q]==null){st.a[d.q]=+d.k;save();const [i,j]=d.q.split('-'),ok=+d.k===S[i].q[j][2];if(ok)tune([659,880]);if(S[i].q.every((_,m)=>st.a[i+'-'+m]!=null))toast(right(+i)===4?`4 من 4! علامة كاملة${hey()}.`:quiz(+i)?`ربحت نجمة الأسئلة${hey()}!`:'لا بأس، الخطأ يعلّم. اقرأ الدرس وأعد المحاولة.')}}
+ else if(d.d){const on=!st.d[d.d],i=+d.d[0],was=done(i);if(on)st.d[d.d]=1;else delete st.d[d.d];save();if(on){if(!was&&done(i))win(i);else{tune([659,880]);cheer(d.d)}}}
  else if(d.re){for(let j=0;j<4;j++)delete st.a[d.re+'-'+j];save();up()}
 });
 $('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-go]');if(g){e.preventDefault();cur=+g.dataset.go;tab=0;draw();up()}}});
-cur=next();draw();
-$('sync').textContent='التقدم محفوظ في هذا الجهاز.';
+$('who').value=st.n||'';$('who').addEventListener('input',e=>{st.n=e.target.value.trim();save()});
+$('incode').addEventListener('keydown',e=>{if(e.key==='Enter')$('load').click()});
+$('stage').addEventListener('keydown',e=>{if(e.target.id==='upl'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('up').click()}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+cur=next();tab=quiz(cur)?2:0;draw();
+$('sync').textContent='تقدمك محفوظ في هذا الجهاز، ويعمل بلا إنترنت.';
 }
 </script>
 </body>
