@@ -83,6 +83,12 @@ button,.go{font:700 17px/1.4 "Baloo Bhaijaan 2",Tahoma,sans-serif;min-height:46p
 .do[aria-pressed=true] i{background:var(--ok);border-color:var(--ok)}.do i svg{visibility:hidden}.do[aria-pressed=true] i svg{visibility:visible}
 details{border:2px solid var(--line);border-radius:14px;padding:4px 16px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details p{padding-bottom:10px}
 .bonus{background:var(--sky);border-radius:16px;padding:14px 18px}.bonus .do{border:0}
+.do{border-bottom:0;padding-bottom:2px}.hp{padding-inline-start:44px;padding-bottom:14px;margin-bottom:8px;border-bottom:2px solid var(--line);display:grid;gap:8px}.bonus .hp{border:0;margin:0;padding-bottom:4px}
+.ph{display:grid;gap:12px}.ph h3{display:flex;gap:10px;align-items:center}.ph h3 i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-style:normal}
+.ph ol{margin:0;padding-inline-start:26px;display:grid;gap:6px}
+.og{background:#2f7d32}.ch{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:12px}.ch span{display:grid;gap:2px;justify-items:center}.ch .b{font-style:normal;font-weight:700;font-size:15px;line-height:1.5}.ch small{font-size:13px;font-weight:700}
+.vd{list-style:none;margin:0;padding:0;display:grid;gap:8px}.vd li{display:flex;gap:10px;align-items:flex-start}.vd i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:light-dark(#fff,#1d1030);background:light-dark(#6b5a80,#b9aec6)}.vd .y i{background:var(--ok)}.vd .n i{background:var(--bad)}
+@media(max-width:560px){.hp{padding-inline-start:0}}
 </style>
 <main class="band" id="stage"><div class="in" id="view" aria-live="polite"></div><p class="in" id="sync" style="font-size:15px;margin-top:16px"></p></main>
 <style>
@@ -125,7 +131,7 @@ q:[['[score = 5]. ثم نفذنا [change score by 2] مرتين. كم صارت�
 m:['عداد النقرات','تفاحة تنقر عليها فيزيد [score] بمقدار 1 وتقفز إلى مكان جديد. استعمل [when this sprite clicked] و [go to random position].'],
 p:'أكمل لعبتك أنت',w:'خذ اللعبة التي صنعتها من قبل، واجعل فيها نقاطًا وأرواحًا.',
 s:['افتح لعبتك واشرح كل لبنة بصوت عالٍ. ضع تعليقًا على التي لا تفهمها','أنشئ متغير [score] واجعله 0 عند البداية','زد [score] عندما ينجح اللاعب','أنشئ متغير [lives] واجعله 3، وأنقصه عند الخطأ','أوقف اللعبة بلبنة [stop all] عندما تصل [lives] إلى 0'],
-h:'إذا نقصت الأرواح مرة واحدة وبقيت الشخصية عالقة، أعدها إلى مكان البداية بعد كل لمسة بلبنة [go to x: y:].',x:'احفظ أفضل نتيجة في متغير [best] لا يعود إلى 0 عند البداية.'},
+h:'إذا كان في لعبتك عدو والأرواح تضيع كلها بسرعة، ضع [wait 1 seconds] بعد الإنقاص. وإذا لم يتغير الرقم، انظر إلى اسم المتغير داخل اللبنة.',x:'احفظ أفضل نتيجة في متغير [best] لا يعود إلى 0 عند البداية.'},
 {n:'الأسئلة',t:'لعبة الأسئلة والحساب',idea:'[if / else]',say:['البرنامج يختار طريقه بسؤال جوابه نعم أو لا. إذا كان الجواب نعم ينفذ الجزء الأول، وإلا ينفذ جزء [else]. لا ينفذ الاثنين أبدًا.','لبنة [ask and wait] توقف البرنامج حتى يكتب اللاعب، ثم تجد ما كتبه في لبنة [answer].'],
 v:[['else','وإلا'],['ask and wait','اسأل وانتظر'],['answer','الإجابة'],['pick random','اختر عددًا عشوائيًا'],['say','قل'],['join','اربط']],
 b:[['va','set a to (pick random 1 to 10)'],['va','set b to (pick random 1 to 10)'],['se','ask (join a (join + b)) and wait'],['co','if answer = (a + b) then',[['va','change score by 1'],['lo','say Good!']],'else',[['lo','say Try again']]]],
@@ -168,7 +174,134 @@ s:['اكتب الخطة على ورقة وارسم الشاشة','ابنِ أص�
 h:'لا تجد فكرة؟ خذ لعبة من محطة سابقة وغيّر فيها شيئين: المكان وطريقة الفوز.',x:'أضف شاشة بداية فيها زر [Play] وزر [How to play].'}];
 const e=t=>t.replace(/\[([^\]]+)\]/g,(_,c)=>`<bdi class="e" dir="ltr">${c.replace(/</g,'&lt;')}</bdi>`);
 const G=[['حارس النقاط','تضيف نقاطًا وأرواحًا إلى أي لعبة في العالم.','صارت لعبتك لعبة حقيقية فيها فوز وخسارة.'],['سيد الأسئلة','تجعل البرنامج يفكر ويختار الجواب.','علّمت الحاسوب كيف يصحح الأجوبة.'],['ملك المتاهة','تصنع مستويات وتجعل الشخصيات تتكلم بالرسائل.','بنيت عالمًا فيه جدران وأبواب ومستويات.'],['فنان الزوايا','تخترع لبناتك الخاصة كما يفعل المبرمجون.','كتبت أول دوالك. هذا ما يفعله المبرمجون كل يوم.'],['قائد السفينة','تصنع لعبة فيها عشرات الأعداء بكائن واحد.','صنعت لعبة أركيد كاملة بالنسخ.'],['مبرمج الصحراء','تحوّل أي فكرة في رأسك إلى لعبة.','من فكرة على ورقة إلى لعبة كاملة. أنت مبرمج.']];
-const NEED=[[['data_setvariableto','set'],['data_changevariableby','change']],[['control_if_else','if / else'],['sensing_askandwait','ask and wait']],[['control_forever','forever'],['event_broadcast','broadcast']],[['procedures_definition','define'],['pen_penDown','pen down']],[['control_create_clone_of','create clone'],['control_delete_this_clone','delete this clone']],[]];
+// help for every project step. ms/gs: how to start the small and the big project. d: [idea, blocks, how to know it works]. x: the same for the bonus
+const H=[
+{ms:['افتح محرر سكراتش من الزر الأحمر. تجد فيه قطًا.','احذف القط: اضغط على سلة المهملات فوق صورته الصغيرة في الأسفل.','اضغط على زر [Choose a Sprite] في الأسفل واختر التفاحة [Apple].','اضغط على [Variables] ثم [Make a Variable]، واكتب [score].','ركّب اللبنات على التفاحة، ثم اضغط على العلم الأخضر وجرّب.'],
+ mk:'تنقر على التفاحة فتقفز إلى مكان آخر، ويزيد [score] بمقدار 1.',mb:['ev:when this sprite clicked','va:change score by 1','mo:go to random position'],
+ gs:['افتح لعبة صنعتها من قبل: [File] ثم [Load from your computer].','ليس عندك لعبة؟ أكمل على لعبة التفاحة من المرحلة 1.','اعمل خطوة واحدة، وجرّبها، ثم انتقل إلى التي بعدها.'],
+ d:[['إذا استطعت أن تشرح اللبنة فأنت تفهمها. اقرأها من الأعلى إلى الأسفل، وقل ماذا يحدث عند كل واحدة.',[],'شرحت اللعبة كلها لشخص في البيت، وفهم.'],
+ ['النقاط تبقى من اللعبة السابقة. لذلك نعيدها إلى 0 كل مرة تبدأ اللعبة، أي عند نقر العلم.',['ev:when ⚑ clicked','va:set score to 0'],'تضغط على العلم الأخضر فيصبح [score] 0.'],
+ ['متى ينجح اللاعب في لعبتك؟ عند تلك اللحظة تزيد النقاط. في لعبة التفاحة، ينجح عندما ينقر عليها.',['va:change score by 1'],'كل نجاح يزيد نقطة واحدة فقط.'],
+ ['الأرواح هي عدد الفرص. اللاعب يبدأ بـ 3، وكل خطأ يأخذ منه واحدة. ما هو الخطأ في لعبتك؟ في لعبة التفاحة، الخطأ أن ينقر خارجها. لذلك اضغط على مربع [Stage] في الأسفل، وضع لبنة الإنقاص هناك.',['va:set lives to 3','ev:when stage clicked','va:change lives by -1'],'تخطئ مرة واحدة فيصبح [lives] 2. إذا لم ينقص، انظر إلى اسم المتغير داخل اللبنة.'],
+ ['اللعبة يجب أن تراقب الأرواح طول الوقت، لا مرة واحدة. لبنة [if] وحدها تفحص مرة ثم تنتهي، فضعها داخل لبنة تتكرر دائمًا.',['co:forever','co:if … then','og:lives = 0','co:stop all'],'تخطئ 3 مرات، فتنطفئ الدائرة الحمراء بجانب العلم الأخضر.']],
+ x:['عندما تصبح نقاطك أكبر من الرقم القديم، يأخذ الرقم الجديد مكانه. افحص هذا بعد كل زيادة في النقاط.',['co:if … then','og:score > best','va:set best to score'],'تجمع 5 نقاط ثم تضغط على العلم الأخضر: [score] يرجع إلى 0، و [best] يبقى 5.']},
+{ms:['افتح محرر سكراتش من الزر الأحمر.','اختر شخصية تكون الحارس. يمكن أن تترك القط.','اختر كلمة سر سهلة، مثل [sesame].','اجعل الحارس يسأل عن الكلمة، ثم يقارن الجواب بها.','اضغط على العلم الأخضر وجرّب كلمة صحيحة وكلمة خاطئة.'],
+ mk:'الكلمة الصحيحة تعطي [Welcome]، وأي كلمة أخرى تعطي [Go away].',mb:['se:ask … and wait','co:if … then … else','og:answer = sesame','lo:say Welcome!'],
+ gs:['افتح مشروعًا جديدًا في سكراتش: [File] ثم [New].','ابدأ بسؤال واحد يعمل جيدًا. لا تكرّر قبل أن ينجح السؤال الأول.','اعمل خطوة واحدة، وجرّبها، ثم انتقل إلى التي بعدها.'],
+ d:[['من يسأل في مسابقتك؟ أستاذ أم روبوت أم قط؟ زر الشخصية وزر الخلفية موجودان في أسفل الشاشة.',[],'ترى شخصيتك واقفة أمام خلفية من اختيارك.'],
+ ['السؤال فيه عددان يتغيران كل مرة، فنحتاج صندوقًا لكل عدد، وصندوقًا للنقاط. النقاط تبدأ من 0 مرة واحدة فقط.',['va:Make a Variable','va:set score to 0'],'ترى [a] و [b] و [score] على الشاشة.'],
+ ['أولًا نختار العددين، ثم نسأل، ثم نقارن ما كتبه اللاعب بمجموعهما. إذا تساويا فالجواب صحيح، وإلا فهو خطأ.',['og:pick random 1 to 10','og:join a b','se:ask … and wait','co:if … then … else','og:answer = a + b'],'تكتب الجواب الصحيح فيزيد [score]، وتكتب جوابًا خاطئًا فلا يزيد.'],
+ ['لا تنسخ السؤال 5 مرات. ضعه كله داخل حلقة. اختيار العددين يكون داخل الحلقة أيضًا، وإلا تكرر السؤال نفسه.',['co:repeat 5'],'تأتيك 5 أسئلة بأعداد مختلفة، ثم تتوقف.'],
+ ['بعد آخر سؤال، انظر إلى النقاط مرة واحدة. «4 أو أكثر» تعني أكبر من 3. هذا الجزء يأتي تحت الحلقة، لا داخلها.',['co:if … then … else','og:score > 3','lo:say'],'تجيب عن كل الأسئلة فتسمع ممتاز، وتخطئ مرتين فتسمع حاول مجددًا.']],
+ x:['بعد كل سؤال، انظر إلى النقاط. إذا وصلت إلى 3، اسأل عن الضرب بدل الجمع.',['og:score > 2','og:a * b'],'بعد 3 أجوبة صحيحة يتحول السؤال إلى ضرب.']},
+{ms:['افتح محرر سكراتش من الزر الأحمر.','أضف زرًا: من [Choose a Sprite] اختر [Button1].','أضف خلفيتين، واحدة للنهار وواحدة لليل، من زر [Choose a Backdrop].','اجعل الزر يبث رسالة اسمها [night] عند النقر عليه.','اضغط على [Stage] واجعل الخلفية تستقبل الرسالة، ثم اعمل مثل ذلك للشخصية.'],
+ mk:'تنقر على الزر مرة واحدة، فتتغير الخلفية والشخصية معًا.',mb:['ev:when this sprite clicked','ev:broadcast night','ev:when I receive night','lo:switch backdrop to'],
+ gs:['افتح مشروعًا جديدًا في سكراتش: [File] ثم [New].','اضغط على [Stage] ثم [Backdrops] وارسم المتاهة هناك.','اجعل الشخصية صغيرة بلبنة [set size to 40 %].','اعمل خطوة واحدة، وجرّبها، ثم انتقل إلى التي بعدها.'],
+ d:[['سكراتش يعرف الجدار من لونه. إذا كان لكل الجدران لون واحد، يكفي أن تسأل: هل ألمس هذا اللون؟',[],'شخصيتك تمر في كل الطرق دون أن تلمس الجدران.'],
+ ['اللعبة تسأل طول الوقت: هل هذا السهم مضغوط؟ [x] لليمين واليسار، و [y] للأعلى والأسفل. العدد السالب يعني يسارًا أو أسفل.',['co:forever','co:if … then','se:key up arrow pressed?','mo:change y by 4'],'كل سهم يحرك الشخصية في جهته.'],
+ ['خطوة إلى الأمام، وإذا لمست الجدار ترجع بالمقدار نفسه. تحدث بسرعة، فيبدو الجدار صلبًا. افعل هذا بعد كل سهم.',['se:touching color ?','mo:change y by -4'],'تدفع الجدار من الجهات الأربع ولا تعبره.'],
+ ['الباب يحتاج شرطين معًا: أن تلمسه، وأن يكون معك المفتاح. تذكّر المفتاح في متغير: 0 يعني لا، و 1 يعني نعم.',['va:set key to 0','se:touching Key ?','og:… and …','og:key = 1'],'تلمس الباب بلا مفتاح فلا يحدث شيء. تأخذ المفتاح ثم ترجع، فيفتح.'],
+ ['الباب يرسل رسالة واحدة، والجميع يسمعها. الخلفية تغيّر المتاهة، والشخصية ترجع إلى البداية. اسم الرسالة يجب أن يكون نفسه عند من يبث ومن يستقبل.',['ev:broadcast level 2','ev:when I receive level 2','lo:switch backdrop to','mo:go to x: y:'],'تعبر الباب فتظهر المتاهة الثانية، وشخصيتك في بدايتها.']],
+ x:['الحارس يعيد المشي نفسه دائمًا: يذهب، ثم يرجع. والمؤقت متغير يبدأ من 60 وينقص 1 كل ثانية.',['co:forever','mo:glide 2 secs to','co:wait 1 seconds','va:change time by -1'],'الحارس يمشي وحده، والوقت ينزل حتى 0 فتخسر.']},
+{ms:['افتح محرر سكراتش من الزر الأحمر.','اضغط على زر الإضافات في أسفل اليسار، واختر [Pen].','اجعل الشخصية تتبع الفأرة طول الوقت.','إذا كان زر الفأرة مضغوطًا أنزل القلم، وإلا ارفعه.','اضغط على العلم الأخضر وارسم اسمك.'],
+ mk:'ترسم فقط وأنت تضغط على زر الفأرة.',mb:['co:forever','mo:go to mouse-pointer','co:if … then … else','se:mouse down?','pe:pen down','pe:pen up'],
+ gs:['افتح مشروعًا جديدًا في سكراتش: [File] ثم [New].','ضع في البداية [erase all] حتى تبدأ كل مرة بورقة نظيفة.','اعمل خطوة واحدة، وجرّبها، ثم انتقل إلى التي بعدها.'],
+ d:[['القلم إضافة لا تظهر وحدها. زر الإضافات في الزاوية اليسرى أسفل الشاشة.',['pe:erase all','pe:pen down'],'ظهرت لبنات [Pen] الخضراء في القائمة.'],
+ ['اصنع لبنة باسمك، وأعطها مدخلًا هو طول الضلع. المربع أربعة أضلاع، وبعد كل ضلع ندور 90 درجة. اسحب [length] من رأس اللبنة إلى داخل [move].',['my:Make a Block','my:define square (length)','co:repeat 4','mo:move length steps','mo:turn ↻ 90 degrees'],'[square 50] ترسم مربعًا صغيرًا، و [square 100] ترسم مربعًا كبيرًا.'],
+ ['لبنة واحدة ترسم كل الأشكال. نكرّر بعدد الأضلاع، وزاوية كل دورة هي 360 ÷ عدد الأضلاع. الحاسوب يحسبها بنفسه.',['my:define shape (sides) (length)','co:repeat sides','og:360 / sides'],'[shape 3 80] ترسم مثلثًا، و [shape 6 50] ترسم شكلًا بستة أضلاع.'],
+ ['الآن استعمل ما صنعته. بين كل شكل وشكل: ارفع القلم، انتقل إلى مكان جديد، وغيّر اللون.',['pe:pen up','mo:go to x: y:','pe:set pen color to'],'ترى ثلاثة أشكال منفصلة، ولكل واحد لونه.'],
+ ['الزهرة هي المربع نفسه، يدور قليلًا بعد كل رسم. 12 × 30 = 360، فترجع إلى نقطة البداية.',['co:repeat 12','my:square 60','mo:turn ↻ 30 degrees'],'ترى زهرة كاملة بـ 12 ورقة.']],
+ x:['القلم يرسم النجمة دون أن يتوقف، ويدور حول المركز مرتين. لذلك نقسم 720 على 5.',['co:repeat 5','mo:move 100 steps','mo:turn ↻ 144 degrees'],'ترى نجمة مغلقة بخمسة رؤوس، وتستطيع أن تشرح لماذا 144.']},
+{ms:['افتح محرر سكراتش من الزر الأحمر.','احذف القط، واختر النجمة [Star].','اجعل النجمة تنسخ نفسها طول الوقت، مع انتظار قصير.','كل نسخة تبدأ من الأعلى في مكان عشوائي، وتنزل، ثم تُحذف.','اضغط على العلم الأخضر وانظر إلى السماء.'],
+ mk:'نجوم بأحجام مختلفة تنزل، وتختفي في الأسفل.',mb:['co:create clone of myself','co:when I start as a clone','og:pick random -200 to 200','lo:set size to','co:delete this clone'],
+ gs:['افتح مشروعًا جديدًا في سكراتش: [File] ثم [New].','اختر ثلاث شخصيات: سفينة، وعدوًا، ورصاصة.','لكل شخصية لبناتها. اضغط على صورتها في الأسفل قبل أن تركّب.','اعمل خطوة واحدة، وجرّبها، ثم انتقل إلى التي بعدها.'],
+ d:[['السفينة تتحرك على خط واحد، فيتغير [x] فقط. اللعبة تسأل طول الوقت: هل السهم مضغوط؟',['co:forever','se:key left arrow pressed?','mo:change x by -8'],'السفينة تذهب يمينًا ويسارًا ولا تصعد ولا تنزل.'],
+ ['العدو الأصلي مختبئ، وعمله الوحيد أن ينسخ نفسه كل ثانية. كل نسخة تظهر في الأعلى في مكان عشوائي، ثم تنزل.',['co:create clone of myself','co:when I start as a clone','lo:show','og:pick random -200 to 200','co:repeat until'],'ينزل عدو جديد كل ثانية من مكان مختلف.'],
+ ['الرصاصة تعمل مثل العدو: أصل مختبئ ونسخ تتحرك. لكنها تبدأ من مكان السفينة وتصعد إلى الأعلى.',['ev:when space key pressed','co:create clone of myself','mo:go to Ship','mo:change y by 10'],'تضغط على [space] فتخرج رصاصة من السفينة.'],
+ ['من يفحص اللمس؟ نسخة العدو، وهي تنزل. ضع الفحص داخل حلقة النزول، وزد النقاط قبل الحذف، لأن كل ما بعد الحذف لا يعمل.',['se:touching Bullet ?','va:change score by 1','co:delete this clone'],'تصيب عدوًا فيختفي، ويزيد [score] بمقدار 1.'],
+ ['الأرواح تعرفها من المحطة 1. الجديد هو القائمة: قبل أن توقف اللعبة، أضف النقاط إليها.',['va:Make a List','va:add score to results','co:stop all'],'تلعب مرتين فترى نتيجتين في القائمة.']],
+ x:['ضع سرعة النزول في متغير بدل عدد ثابت. كلما زادت النقاط زادت السرعة. وأعدها إلى البداية عند العلم.',['va:set speed to -5','va:change speed by -1','mo:change y by speed'],'بعد عدة نقاط ينزل الأعداء أسرع من البداية.']},
+{ms:['افتح لعبة قديمة لك في سكراتش: [File] ثم [Load from your computer].','أغمض عينيك، واطلب من شخص أن يغيّر لبنة واحدة.','جرّب اللعبة ولاحظ: ما الذي لا يعمل؟','ابحث في الشخصية التي ظهر فيها الخطأ أولًا.','أصلح اللبنة وجرّب مرة أخرى.'],
+ mk:'وجدت اللبنة بنفسك، ورجعت اللعبة كما كانت.',mb:[],
+ gs:['ابدأ بورقة وقلم، لا بالحاسوب.','عندما تجهز الخطة، افتح مشروعًا جديدًا: [File] ثم [New].','ابنِ شيئًا صغيرًا يعمل، ثم أضف إليه.'],
+ d:[['أربعة أسئلة تكفي: كيف أفوز؟ كيف أخسر؟ ما هي الشخصيات؟ ما هي المتغيرات؟',[],'يقرأ شخص خطتك فيفهم اللعبة قبل أن تصنعها.'],
+ ['لا موسيقى ولا مستويات الآن. فقط لاعب يتحرك وشيء واحد يصل إليه.',['co:forever','se:touching … ?'],'تستطيع أن تلعب لعبتك من أول يوم، ولو كانت بسيطة.'],
+ ['هذه تعرفها من المحطة 1. النقاط عند النجاح، والأرواح عند الخطأ، والنهاية عندما تصل الأرواح إلى 0.',['va:change score by 1','va:change lives by -1','co:stop all'],'يمكن أن تفوز وأن تخسر.'],
+ ['من يلعب لأول مرة يرى ما لا تراه أنت. اسكت وراقب: أين توقف؟ أين ضحك؟ أين أخطأ؟',[],'عندك ثلاث ملاحظات مكتوبة على الورقة.'],
+ ['أصلح ملاحظة واحدة، ثم جرّب، ثم انتقل إلى الثانية.',[],'لعبت العائلة لعبتك، وشرحت لهم كيف تعمل.']],
+ x:['شاشة البداية خلفية عليها زران. زر اللعب يرسل رسالة، واللعبة تبدأ عندما تستقبلها.',['ev:when this sprite clicked','ev:broadcast start','ev:when I receive start'],'اللعبة لا تبدأ إلا بعد النقر على [Play].']}];
+const PAL={ev:'Events',co:'Control',va:'Variables',mo:'Motion',lo:'Looks',se:'Sensing',og:'Operators',pe:'Pen',my:'My Blocks'};
+const chips=a=>a.length?`<p><b>لبنات تساعدك، ومكانها في سكراتش:</b></p><div class="ch">${a.map(x=>{const k=x.slice(0,2),t=x.slice(3).replace(/</g,'&lt;');return `<span dir="ltr"><i class="b ${k}">${t}</i><small>${PAL[k]}</small></span>`}).join('')}</div>`:'';
+const help=(id,h)=>`<div class="hp"><p><b>تنجح عندما:</b> ${e(h[2])}</p><details id="h${id}"><summary>ما الفكرة؟</summary><p>${e(h[0])}</p>${chips(h[1])}</details></div>`;
+const list=a=>`<ol>${a.map(x=>`<li>${e(x)}</li>`).join('')}</ol>`;
+const scr='<div><a class="go" href="https://scratch.mit.edu/projects/editor" target="_blank" rel="noopener">افتح محرر سكراتش</a></div>';
+
+// reads project.json and looks for each step. true = found, false = not found yet, text = found with a remark, null = only eyes can check it
+const check=(j,i)=>{
+ const B=[];j.targets.forEach((t,n)=>Object.entries(t.blocks).forEach(([id,b])=>{if(b&&!Array.isArray(b))B.push({...b,id,n})}));
+ const by={};B.forEach(b=>by[b.n+b.id]=b);
+ const get=(b,id)=>by[b.n+id];
+ const ups=b=>{const r=[];let c=b,p;while(c.parent&&(p=get(c,c.parent))&&r.length<999){if(p.next!==c.id)r.push(p);c=p}r.top=c;return r}; // the blocks around b, and the hat above it
+ const HAT=/^(event_when|control_start_as_clone|procedures_definition)/;
+ const L=B.filter(b=>HAT.test(ups(b).top.opcode)); // loose blocks do not run
+ const of=(...o)=>L.filter(b=>o.includes(b.opcode));
+ const lit=(b,k)=>{const v=b.inputs[k];return v&&Array.isArray(v[1])&&v[1][0]<11&&v[1][1]!==''?Number(v[1][1]):NaN};
+ const inside=(b,k)=>{const r=[],go=v=>{if(Array.isArray(v)){if(v[0]===12)r.push({opcode:'var',vid:v[2],name:v[1]});else if(v[0]===13)r.push({opcode:'list',name:v[1]})}else if(typeof v==='string'){const c=get(b,v);if(c){r.push(c);Object.values(c.inputs).forEach(q=>go(q[1]))}}};
+  (k?[b.inputs[k]]:Object.values(b.inputs)).forEach(q=>q&&go(q[1]));return r};
+ const vid=b=>b.fields.VARIABLE[1],vn=b=>`[${b.fields.VARIABLE[0]}]`;
+ const LOOP=['control_forever','control_repeat','control_repeat_until','control_while'];
+ const looped=b=>ups(b).some(p=>LOOP.includes(p.opcode)),iff=b=>['control_if','control_if_else'].includes(b.opcode);
+ const flag=b=>ups(b).top.opcode==='event_whenflagclicked';
+ const set=of('data_setvariableto'),chg=of('data_changevariableby');
+ const plus=chg.filter(b=>!(lit(b,'VALUE')<=0)),minus=[...chg.filter(b=>lit(b,'VALUE')<0),...set.filter(b=>inside(b,'VALUE').some(x=>x.opcode==='operator_subtract')&&inside(b,'VALUE').some(x=>x.vid===vid(b)))];
+ const keys=new Set([...L.filter(b=>b.opcode==='sensing_keyoptions'||b.opcode==='event_whenkeypressed').map(b=>b.fields.KEY_OPTION[0])]);
+ const touch=of('sensing_touchingobject'),clone=of('control_create_clone_of'),born=of('control_start_as_clone');
+ const lost=()=>{if(!minus.length)return false;const start=set.filter(b=>lit(b,'VALUE')>0);if(!start.length)return 'الأرواح تنقص، لكنها لا ترجع إلى 3 عند العلم الأخضر.';
+  return minus.some(b=>start.some(s=>vid(s)===vid(b)))||`المتغير الذي ينقص هو ${vn(minus[0])}، والذي يبدأ من ${lit(start[0],'VALUE')} هو ${vn(start[0])}. هل هما نفس المتغير؟`};
+ const over=()=>{const s=of('control_stop').filter(b=>b.fields.STOP_OPTION[0]==='all');if(!s.length)return false;
+  return s.some(b=>{const u=ups(b);return u.some(iff)?looped(b)||!flag(b):true})||'لبنة [if] تفحص مرة واحدة فقط ثم تنتهي. ضعها داخل [forever].'};
+ const sp=j.targets.filter(t=>!t.isStage).length;
+ const defs=B.filter(b=>b.opcode==='procedures_prototype').map(b=>(b.mutation.proccode.match(/%[sbn]/g)||[]).length),calls=of('procedures_call');
+ const ask=of('sensing_askandwait'),ans=L.filter(b=>iff(b)&&inside(b,'CONDITION').some(x=>x.opcode==='sensing_answer'));
+ const F=[
+ ()=>({s:[null,
+   (()=>{const z=set.filter(b=>lit(b,'VALUE')===0&&flag(b));if(!z.length)return false;return !plus.length||plus.some(p=>z.some(s=>vid(s)===vid(p)))||`المتغير الذي يبدأ من 0 هو ${vn(z[0])}، والذي يزيد هو ${vn(plus[0])}. هل هما نفس المتغير؟`})(),
+   plus.length>0,lost(),over()],
+  m:of('event_whenthisspriteclicked').length>0&&of('motion_goto','motion_gotoxy').length>0&&plus.length>0,
+  x:set.some(b=>!flag(b)&&inside(b,'VALUE').some(x=>x.opcode==='var'&&x.vid!==vid(b)))}),
+ ()=>({s:[null,new Set(set.map(vid)).size>=3,ask.length>0&&ans.length>0,
+   (()=>{const q=ask.filter(looped);if(!q.length)return false;const r=of('operator_random');
+    if(r.length&&!r.some(looped))return 'العددان يُختاران مرة واحدة قبل الحلقة، فيتكرر السؤال نفسه. ضع اختيارهما داخل [repeat].';
+    const z=set.find(b=>lit(b,'VALUE')===0&&looped(b));return !z||`${vn(z)} يرجع إلى 0 داخل الحلقة قبل كل سؤال. ضعه قبلها.`})(),
+   (()=>{const f=L.filter(b=>iff(b)&&!ans.includes(b)&&inside(b,'CONDITION').some(x=>x.opcode==='var'&&plus.some(p=>vid(p)===x.vid))&&inside(b,'CONDITION').every(x=>x.opcode!=='sensing_answer'));
+    return f.length>0&&(f.some(b=>!looped(b))||'النتيجة تُقال بعد كل سؤال. ضع هذا الجزء تحت الحلقة، لا داخلها.')})()],
+  m:ask.length>0&&ans.some(b=>b.opcode==='control_if_else')&&!of('operator_random').length,x:of('operator_multiply').length>0}),
+ ()=>{const bc=of('event_broadcast','event_broadcastandwait').flatMap(b=>{const v=b.inputs.BROADCAST_INPUT;return v&&Array.isArray(v[1])?[v[1][1].toLowerCase()]:[]}),rc=of('event_whenbroadcastreceived').map(b=>b.fields.BROADCAST_OPTION[0].toLowerCase());
+  const msg=!bc.length?false:bc.some(n=>rc.includes(n))||`تبث الرسالة [${bc[0]}]، لكن لا أحد يستقبلها. تأكد من الاسم في [when I receive].`,bd=of('looks_switchbackdropto','looks_nextbackdrop').length>0;
+  return {s:[null,keys.size>=4||(keys.size>0&&`وجدت ${keys.size} من 4 أسهم.`),of('sensing_touchingcolor').length>0,
+   touch.length>0&&(of('operator_and').length>0||L.some(b=>iff(b)&&ups(b).some(iff)&&[b,...ups(b).filter(iff)].some(q=>inside(q,'CONDITION').some(x=>x.opcode==='sensing_touchingobject'))&&[b,...ups(b).filter(iff)].some(q=>inside(q,'CONDITION').some(x=>x.opcode==='var')))),
+   msg===true?bd||'الرسالة تصل، لكن الخلفية لا تتغير بعد.':msg],
+  m:msg===true&&bd&&keys.size===0}},
+ ()=>({s:[of(...new Set(L.map(b=>b.opcode).filter(o=>o.startsWith('pen_')&&!o.includes('menu')))).length>0,
+   defs.some(n=>n>=1),defs.some(n=>n>=2)&&(of('operator_divide').length>0||'وجدت لبنتك بمدخلين. بقيت الزاوية: استعمل 360 ÷ عدد الأضلاع.'),
+   calls.length>=3&&(L.some(b=>/^pen_(setPenColor|changePenColor|setPenHue|changePenHue)/.test(b.opcode))||'الأشكال موجودة. بقي أن تغيّر اللون بينها.'),
+   calls.some(b=>{const u=ups(b).find(p=>p.opcode==='control_repeat');return u&&of('motion_turnright','motion_turnleft').some(t=>ups(t)[0]===u)})],
+  m:of('sensing_mousedown').length>0&&of('pen_penDown').length>0,
+  x:of('motion_turnright','motion_turnleft').some(b=>lit(b,'DEGREES')===144)}),
+ ()=>({s:[(keys.has('left arrow')&&keys.has('right arrow')||keys.has('a')&&keys.has('d'))&&of('motion_changexby','motion_movesteps','motion_gotoxy','motion_setx').length>0,
+   clone.length>0&&born.length>0&&(of('operator_random').length>0||'النسخ تنزل من المكان نفسه. استعمل [pick random] لمكانها.'),
+   keys.has('space')&&clone.length>0&&new Set(born.map(b=>b.n)).size>=2,
+   touch.length>0&&plus.length>0&&of('control_delete_this_clone').length>0,
+   of('data_addtolist').length>0?(over()===true||'النتيجة تُحفظ. بقيت الأرواح ونهاية اللعبة.'):minus.length>0&&'الأرواح موجودة. بقي أن تضيف النتيجة إلى القائمة [results].'],
+  m:clone.length>0&&of('looks_setsizeto').some(b=>inside(b).some(x=>x.opcode==='operator_random'))&&!keys.size,
+  x:of('motion_changeyby').some(b=>inside(b,'DY').some(x=>x.opcode==='var'))}),
+ ()=>({s:[null,sp>=2&&L.length>=8,plus.length>0&&minus.length>0?over()||'بقيت نهاية اللعبة: [stop all].':false,null,null]})];
+ return F[i]()};
+const verdict=(j,i)=>{let r;try{r=check(j,i)}catch(x){return ''}
+ const ok=r.s.filter(x=>x===true).length,all=r.s.filter(x=>x!==null).length;
+ const line=(c,m,t,n)=>`<li class="${c}"><i>${m}</i><span>${e(t)}${n?`<br><b>${e(n)}</b>`:''}</span></li>`;
+ if(r.m&&ok<=(i?1:2)&&!r.s.some(x=>typeof x==="string"))return `<ul class="vd">${line('y','✓',S[i].m[0])}</ul><p><b>المشروع الصغير يعمل. علّم خانته، ثم ابدأ المشروع الكبير.</b></p>`;
+ return `<ul class="vd">${S[i].s.map((t,k)=>{const v=r.s[k];return v===true?line('y','✓',t):v===null?line('u','؟',t,'هذه تتأكد منها بنفسك.'):typeof v==='string'?line('n','!',t,v):line('n','…',t,'لم أجدها بعد.')}).join('')}${r.x?line('y','★',S[i].x):''}</ul><p><b>${ok===all?'كل ما أستطيع فحصه موجود. علّم الخانات التي أكملتها.':`وجدت ${ok} من ${all}. أصلح، احفظ في سكراتش، ثم ارفع الملف مرة أخرى.`}</b> أنا أبحث عن اللبنات فقط. جرّب اللعبة أنت لتتأكد أنها تعمل.</p>`};
 const CNT=i=>S[i].s.filter((_,j)=>st.d[i+'-'+j]).length;
 const P=[[680,545],[430,560],[170,510],[330,400],[570,390],[690,285]];
 const tick='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9l4 5 8-10" fill="none" stroke="light-dark(#fff,#1d1030)" stroke-width="3" stroke-linecap="round"/></svg>';
@@ -203,11 +336,12 @@ return `<h3>أجب عن 3 من 4 على الأقل لتفتح المشروع</h3
 return `<fieldset class="q"><legend>${e(q[0])}</legend>${q[1].map((o,k)=>`<button class="op ${an&&k===q[2]?'r':an&&k===a?'w':''}" id="q${i}-${j}-${k}" data-q="${i}-${j}" data-k="${k}" ${an?'disabled':''}>${e(o)}</button>`).join('')}${an?`<p class="why" style="color:var(--${a===q[2]?'ok':'bad'})">${a===q[2]?'صحيح.':'ليس هذا.'} ${e(q[3])}</p>`:''}</fieldset>`}).join('')+
 (n===4?`<div><p><b>${right(i)} من 4 صحيحة.</b> ${quiz(i)?'ربحت نجمة الأسئلة، والمشروع مفتوح.':'اقرأ الدرس مرة أخرى ثم أعد المحاولة.'}</p><p style="margin-top:12px">${quiz(i)?'<button class="go" id="n2" data-tab="2">إلى المشروع</button>':`<button class="go" id="re" data-re="${i}">أعد الأسئلة</button>`}</p></div>`:'')};
 const projV=(s,i)=>!quiz(i)?`<h3>المشروع مغلق</h3><p>أجب عن الأسئلة أولًا، ثم ارجع إلى هنا.</p><div><button class="go" id="n1" data-tab="1">إلى الأسئلة</button></div>`:
-`<div class="bonus"><h3>مشروع تدريبي صغير: ${s.m[0]}</h3>${todo(i+'-m',s.m[1])}</div><div><h3>المشروع الكبير: ${s.p}</h3><p>${e(s.w)}</p><p><b>بعده تستطيع أن:</b> ${G[i][1]}</p><p><a href="https://scratch.mit.edu/projects/editor"><b>افتح محرر سكراتش</b></a></p></div><div><p><b>${CNT(i)} من 5 خطوات.</b> ${['هيا نبدأ. الخطوة الأولى هي الأصعب.','بداية قوية!','أنت في الطريق الصحيح.','تجاوزت النصف!','خطوة واحدة وتربح الوسام!','الوسام لك.'][CNT(i)]}</p><div class="bar"><i style="width:${CNT(i)*20}%"></i></div></div><div>${s.s.map((x,j)=>todo(i+'-'+j,x)).join('')}</div>
-<div class="vault"><h3>خزانة مشروعي</h3><p>احفظ هنا ملف مشروعك، وافتحه في سكراتش متى أردت.</p><div id="files"></div><div class="row"><label class="go" for="up" tabindex="0" id="upl">أضف ملف المشروع</label><input type="file" id="up" hidden></div><p id="upmsg" role="status"></p>
-<details><summary>كيف أحفظ وأفتح؟</summary><p><b>للحفظ:</b></p><ol><li>في سكراتش اضغط ${e('[File]')} ثم ${e('[Save to your computer]')}</li><li>ارجع إلى هنا واضغط «أضف ملف المشروع»</li><li>اختر الملف الذي ينتهي بـ ${e('[.sb3]')}</li></ol><p style="padding-top:10px"><b>للفتح:</b></p><ol><li>اضغط «نزّل» بجانب الملف</li><li>في سكراتش اضغط ${e('[File]')} ثم ${e('[Load from your computer]')}</li><li>اختر الملف وأكمل</li></ol><p style="padding-top:10px">احفظ في سكراتش كل 10 دقائق، فإذا انطفأ الجهاز لا يضيع إلا القليل.</p></details></div>
-<details><summary>أعطني تلميحًا</summary><p>${e(s.h)}</p></details>
-<div class="bonus"><b>تحدٍّ إضافي بنجمة</b>${todo(i+'-x',s.x)}</div>
+`<section class="ph bonus"><h3><i>1</i> تدرّب أولًا: ${s.m[0]}</h3><p><b>من أين أبدأ؟</b></p>${list(H[i].ms)}${scr}${todo(i+'-m',s.m[1])}<div class="hp"><p><b>تنجح عندما:</b> ${e(H[i].mk)}</p>${H[i].mb.length?`<details id="hm${i}"><summary>أي لبنات أستعمل؟</summary>${chips(H[i].mb)}</details>`:''}</div></section>
+<section class="ph"><h3><i>2</i> المشروع الكبير: ${s.p}</h3><p>${e(s.w)}</p><p><b>من أين أبدأ؟</b></p>${list(H[i].gs)}<div><p><b>${CNT(i)} من 5 خطوات.</b> ${['هيا نبدأ. الخطوة الأولى هي الأصعب.','بداية قوية!','أنت في الطريق الصحيح.','تجاوزت النصف!','خطوة واحدة وتربح الوسام!','الوسام لك.'][CNT(i)]}</p><div class="bar"><i style="width:${CNT(i)*20}%"></i></div></div><div>${s.s.map((x,j)=>todo(i+'-'+j,x)+help(i+'-'+j,H[i].d[j])).join('')}</div>
+<details id="hh${i}"><summary>شيء لا يعمل؟</summary><p>${e(s.h)}</p></details><p><b>بعده تستطيع أن:</b> ${G[i][1]}</p></section>
+<section class="ph vault"><h3><i>3</i> ارفع مشروعك للتحقق</h3><p>عندما تنتهي من خطوة أو من المشروع كله، ارفع الملف. أفحص لبناتك وأقول لك ما وجدت وما بقي.</p>${list(['في سكراتش اضغط [File] ثم [Save to your computer]','ارجع إلى هنا واضغط «ارفع الملف للتحقق»','اختر آخر ملف حفظته، وهو ينتهي بـ [.sb3]'])}<div class="row"><label class="go" for="up" tabindex="0" id="upl">ارفع الملف للتحقق</label><input type="file" id="up" hidden></div><p id="upmsg" role="status"></p><div id="files"></div>
+<details id="ho${i}"><summary>كيف أفتح ملفًا محفوظًا هنا؟</summary><ol><li>اضغط «نزّل» بجانب الملف</li><li>في سكراتش اضغط ${e('[File]')} ثم ${e('[Load from your computer]')}</li><li>اختر الملف وأكمل</li></ol><p style="padding-top:10px">احفظ في سكراتش كل 10 دقائق، فإذا انطفأ الجهاز لا يضيع إلا القليل.</p></details></section>
+<div class="bonus"><b>تحدٍّ إضافي بنجمة</b>${todo(i+'-x',s.x)}${help(i+'-x',H[i].x)}</div>
 ${done(i)?`<div><h3>${i<5?'أكملت المحطة. الطريق مفتوح.':'أكملت الرحلة كلها!'}</h3><p style="margin-top:12px">${i<5?`<button class="go" id="nx" data-go="${i+1}">إلى محطة ${S[i+1].n}</button>`:'صنعت كل المشاريع بنفسك. اختر الآن فكرة جديدة وابدأ لعبتك التالية.'}</p></div>`:''}`;
 
 function draw(){
@@ -217,7 +351,9 @@ function draw(){
  const k=next();$('fox').style.transform=`translate(${P[k][0]+(k===3?84:-86)}px,${P[k][1]+26}px)`;
  const n=stars();$('stars').textContent=`النجوم: ${n} من 24`;
  $('cta').textContent=st.t?`أكمل: ${S[k].t}`:'ابدأ المحطة الأولى';
+ const op=[...document.querySelectorAll('#view details[open]')].map(d=>d.id);
  $('view').innerHTML=`<h2>المحطة ${cur+1}: ${s.t}</h2>`+(open(cur)?`<div class="steps">${['تعلّم','أسئلة','المشروع'].map((x,i)=>`<button id="t${i}" data-tab="${i}" aria-pressed="${tab===i}">${x}</button>`).join('')}</div><div class="panel">${[lesson,quizV,projV][tab](s,cur)}</div>`:`<div class="panel" style="margin-top:20px"><h3>هذه المحطة مغلقة</h3><p>أكمل أسئلة ومشروع محطة «${S[cur-1].n}» لتفتح الطريق.</p><div><button class="go" id="bk" data-go="${k}">ارجع إلى محطتي</button></div></div>`);
+ op.forEach(d=>{if($(d))$(d).open=true});
  $('badges').innerHTML=S.map((x,i)=>`<div class="${done(i)?'':'no'}">${medal(i,done(i))}<span>${G[i][0]}</span></div>`).join('');
  $('certbox').innerHTML=S.every((_,i)=>done(i))?`<div id="cert"><h3>شهادة إتمام الرحلة</h3><p>يشهد فنك الصحراء أن</p><h2>${esc(st.n||'المبرمج الصغير')}</h2><p>أكمل المحطات الست وصنع ألعابه بنفسه، وربح ${n} نجمة.</p><button class="go" id="pr">اطبع الشهادة</button></div>`:'';
  $('code').textContent=code();$('snd').textContent=st.mute?'شغّل الصوت':'أوقف الصوت';
@@ -243,17 +379,18 @@ const inspect=async(file)=>{ // an .sb3 is a zip that holds project.json
   if(nm==='project.json'){const h=v.getUint32(o+42,true),z=v.getUint32(o+20,true),at=h+30+v.getUint16(h+26,true)+v.getUint16(h+28,true);let d=new Blob([new Uint8Array(b,at,z)]);
    if(v.getUint16(o+10,true)===8)d=new Response(d.stream().pipeThrough(new DecompressionStream('deflate-raw')));
    const j=JSON.parse(await d.text()),ops=j.targets.flatMap(t=>Object.values(t.blocks).filter(x=>x&&!Array.isArray(x)&&!x.shadow).map(x=>x.opcode));
-   return {sp:j.targets.filter(t=>!t.isStage).length,bl:ops.length,ops:[...new Set(ops)]}}
+   return {sp:j.targets.filter(t=>!t.isStage).length,bl:ops.length,ops:[...new Set(ops)],j}}
   o+=46+L+v.getUint16(o+30,true)+v.getUint16(o+32,true)}
  return null};
 async function files(){const i=cur;let a=[];try{a=(await tx('readonly',s=>s.getAll())).filter(x=>x.s===i).reverse()}catch(e){if($('upmsg'))$('upmsg').textContent='هذا المتصفح لا يسمح بحفظ الملفات. احتفظ بها في مجلد على الجهاز.';return}
+ let res='';if(a[0])try{res=verdict((await inspect(a[0].b)).j,i)}catch(e){}
  if(cur!==i||!$('files'))return;
- $('files').innerHTML=a.map(x=>`<div class="file"><b>${esc(x.name)}</b><span>${new Date(x.t).toLocaleString('ar-DZ',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. الشخصيات: ${x.i.sp}، اللبنات: ${x.i.bl}.</span>${NEED[i].length?`<span>${NEED[i].map(([o,l])=>x.i.ops.some(p=>p.startsWith(o))?`استعملت ${e('['+l+']')} ✓`:`لم أجد ${e('['+l+']')} بعد`).join('<br>')}</span>`:''}<div class="row"><button class="go" data-dl="${x.id}">نزّل</button><button class="alt" data-rm="${x.id}">احذف</button></div></div>`).join('<br>')||'<p>الخزانة فارغة الآن.</p>'}
+ $('files').innerHTML=a.map((x,n)=>`<div class="file"><b>${esc(x.name)}</b><span>${new Date(x.t).toLocaleString('ar-DZ',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. الشخصيات: ${x.i.sp}، اللبنات: ${x.i.bl}.</span>${n?'':res}<div class="row"><button class="go" data-dl="${x.id}">نزّل</button><button class="alt" data-rm="${x.id}">احذف</button></div></div>`).join('<br>')||'<p>لم ترفع أي ملف بعد.</p>'}
 document.addEventListener('change',async ev=>{if(ev.target.id!=='up')return;const f=ev.target.files[0],i=cur;ev.target.value='';if(!f)return;
- let inf=null;try{inf=await inspect(f)}catch(e){}
+ let inf=null;try{inf=await inspect(f);delete inf.j}catch(e){inf=null}
  if(!inf){$('upmsg').textContent='هذا ليس ملف سكراتش. اختر الملف الذي ينتهي بـ sb3.';return}
  try{await tx('readwrite',s=>s.add({s:i,name:f.name.replace(/(\.sb3)?(\.zip)?$/i,'')+'.sb3',t:Date.now(),i:inf,b:f.slice(0,f.size,'application/x.scratch.sb3')}));navigator.storage?.persist?.();
-  $('upmsg').textContent='حُفظ المشروع.';tune([659,784]);toast(`حفظت مشروعك${hey()}. فيه ${inf.bl} لبنة من صنعك!`);files()}catch(e){$('upmsg').textContent='لم يُحفظ الملف. ربما امتلأت ذاكرة الجهاز.'}});
+  $('upmsg').textContent='حُفظ الملف، وهذه نتيجة الفحص:';tune([659,784]);toast(`حفظت مشروعك${hey()}. فيه ${inf.bl} لبنة من صنعك!`);files()}catch(e){$('upmsg').textContent='لم يُحفظ الملف. ربما امتلأت ذاكرة الجهاز.'}});
 const up=()=>$('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 let sure='';
 document.addEventListener('click',async e=>{
